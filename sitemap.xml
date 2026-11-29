@@ -78,6 +78,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html" />
   </url>
   <url>
+    <loc>https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-browser-key-architecture.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html" />
+  </url>
+  <url>
     <loc>https://blog.pangolinfo.com/articles/amazon-scraper-api-credit-planning.html</loc>
     <lastmod>2026-11-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-credit-planning.html" />
@@ -202,6 +209,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-review-api-vs-product-api.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html" />
+  </url>
+  <url>
+    <loc>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-browser-key-architecture.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-browser-key-architecture.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html" />
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-credit-planning.html</loc>

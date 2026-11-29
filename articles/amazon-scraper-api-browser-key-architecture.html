@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO Meta Tags -->
+<title>Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture</title>
+<meta content="A practical browser-to-backend pattern for keeping a long-lived Amazon Scraper API token out of JavaScript, mobile packages, and public logs." name="description"/>
+<meta content="Amazon Scraper API browser, API key security, frontend API token, server-side API key, Amazon API architecture" name="keywords"/>
+<meta content="Pangol Info Scrape API" name="author"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture" property="og:title"/>
+<meta content="A practical browser-to-backend pattern for keeping a long-lived Amazon Scraper API token out of JavaScript, mobile packages, and public logs." property="og:description"/>
+<meta content="https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html" property="og:url"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-browser-key-en.webp" property="og:image"/>
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-browser-key-en.webp" name="twitter:image"/>
+<meta content="Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture" name="twitter:title"/>
+<meta content="A practical browser-to-backend pattern for keeping a long-lived Amazon Scraper API token out of JavaScript, mobile packages, and public logs." name="twitter:description"/>
+<!-- Canonical URL -->
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html" rel="canonical"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html" hreflang="en" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-browser-key-architecture.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html" hreflang="x-default" rel="alternate"/>
+<!-- Schema.org Article Markup -->
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture",
+  "description": "A practical browser-to-backend pattern for keeping a long-lived Amazon Scraper API token out of JavaScript, mobile packages, and public logs.",
+  "author": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.pangolinfo.com/wp-content/uploads/2025/06/Pangolin-LOGO-Scrape-API-.webp"
+    }
+  },
+  "image": [
+    "https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-browser-key-en.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html"
+  },
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30"
+}
+    </script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pangolin: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49'
+                        },
+                        accent: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #030712;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .liquid-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            border-radius: 50%;
+            animation: blob 10s infinite alternate;
+        }
+
+        @keyframes blob {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Article Styles */
+        article {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        article h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            color: #38bdf8;
+            scroll-margin-top: 100px;
+        }
+
+        article h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            color: #a855f7;
+            scroll-margin-top: 100px;
+        }
+
+        article p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        article ul,
+        article ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        article li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        article code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #ffa726;
+        }
+
+        article pre {
+            background: #1e293b !important;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            scrollbar-color: #475569 #1e293b;
+            scrollbar-width: thin;
+        }
+
+        article pre::-webkit-scrollbar { height: 10px; }
+        article pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb { background: #475569; border: 2px solid #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        article pre::-webkit-scrollbar-corner { background: #1e293b; }
+
+        article pre code {
+            background: none;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        /* Table of Contents Styles */
+        .toc-link {
+            display: block;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .toc-link:hover {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .toc-link.active {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            font-weight: 600;
+        }
+
+        .toc-link-sub {
+            padding-left: 24px;
+            font-size: 13px;
+        }
+
+        /* Sticky Sidebar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Code Copy Button */
+        .code-block-wrapper {
+            position: relative;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .code-block-wrapper:hover .copy-code-btn {
+            opacity: 1;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .copy-code-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #10b981;
+        }
+
+        .copy-code-btn i {
+            font-size: 14px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .topic-cluster-nav h2 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.3; color: #38bdf8; }
+        .topic-cluster-nav p { margin-bottom: 0.5rem; }
+        .topic-cluster-nav li { margin-bottom: 0; }
+        .topic-cluster-nav a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+</style>
+<link href="../Pangolin.ico" rel="icon" type="image/x-icon"/>
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-white">
+<div class="liquid-wrapper">
+<div class="blob bg-accent-purple w-96 h-96 top-0 left-0 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-cyan w-96 h-96 top-0 right-0 translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-pink w-96 h-96 bottom-0 left-20 translate-y-1/2 mix-blend-multiply"></div>
+<div class="blob bg-pangolin-500 w-80 h-80 bottom-20 right-20 mix-blend-multiply"></div>
+</div>
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+<div class="glass-card rounded-full mt-4 mx-auto max-w-6xl px-6 py-3 flex justify-between items-center">
+<a class="flex items-center gap-3" href="/index.html">
+<img alt="Pangolin Amazon Scraping API Logo" class="w-8 h-8 rounded-lg shadow-lg shadow-accent-cyan/30" src="/assets/pangolinfo-logo-64.webp" width="32" height="32" decoding="async" />
+<span class="text-xl font-bold tracking-tight">PANGOL<span style="color:#FF9900">INFO</span></span>
+</a>
+<div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+<a class="nav-link hover:text-white transition" href="/index.html#home">Home</a>
+<a class="nav-link hover:text-white transition" href="/index.html#solutions">Solutions</a>
+<a class="nav-link hover:text-white transition" href="/index.html#use-cases">Use Cases</a>
+<a class="nav-link hover:text-white transition" href="/blog.html">Blog</a>
+<a class="nav-link hover:text-white transition" href="https://docs.pangolinfo.com/en-index">Docs</a>
+<a class="nav-link hover:text-white transition" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</div>
+<div class="flex items-center gap-4">
+<!-- Language Switcher -->
+<div class="language-switcher">
+<a class="language-btn" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-credit-planning.html">
+<span>🇨🇳</span>
+<span>中文</span>
+</a>
+</div>
+<!-- Get API Key Button -->
+<a class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-semibold transition hover:shadow-lg hover:shadow-accent-cyan/20" href="https://tool.pangolinfo.com/">
+                    Get API Key
+                </a>
+</div>
+</div>
+</nav>
+<!-- Article Header -->
+<section class="relative pt-40 pb-12 px-6"><div class="max-w-7xl mx-auto text-center">
+<div class="inline-block mb-4 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-accent-cyan tracking-wider uppercase">API Security · Application Architecture</div>
+<h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture</h1>
+<p class="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">A practical browser-to-backend pattern for keeping a long-lived Amazon Scraper API token out of JavaScript, mobile packages, and public logs.</p>
+<div class="flex items-center justify-center gap-6 text-sm text-gray-400"><time datetime="2026-11-30">November 30, 2026</time><span><i class="far fa-clock mr-2"></i>7 min read</span><span><i class="far fa-user mr-2"></i>Pangol Info Team</span></div>
+</div></section>
+<!-- Article Content with Sidebar -->
+<section class="relative px-6 pb-20"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2"><article class="glass-card rounded-3xl p-8 md:p-12">
+<figure class="mb-8"><img alt="Diagram showing a browser sending a request through the application backend to Pangolinfo, with the API key held on the server and a warning path for an exposed client-side key." class="w-full rounded-2xl border border-white/10" loading="eager" src="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-browser-key-en.webp" width="1536" height="864" fetchpriority="high" decoding="async" srcset="/assets/article-covers/amazon-scraper-api-browser-key-en-1024.webp 1024w, /assets/article-covers/amazon-scraper-api-browser-key-en.webp 1536w" sizes="(max-width: 640px) calc(100vw - 112px), (max-width: 1024px) calc(100vw - 96px), 928px"/><figcaption class="text-sm text-gray-400 mt-3 text-center">Keep the provider credential on the server; the browser calls only your authenticated application endpoint.</figcaption></figure>
+<p class="text-xl text-gray-300 font-medium mb-8">A browser-based product app can call an API, but it cannot keep a shared secret. If an Amazon research page sends a long-lived API token from JavaScript, anyone who can inspect the page or its network requests can copy that token. For a production app, put the Pangolinfo credential on a server you control and let the browser call only your own authenticated endpoint.</p>
+<h2 id="section-1">What the documented flow tells you</h2><p>Pangolinfo’s <a href="https://docs.pangolinfo.com/en-api-reference/authApi/authApi" rel="noopener" target="_blank">authentication documentation</a> describes <code>POST https://scrapeapi.pangolinfo.com/api/v1/auth</code>, which accepts account credentials and returns a token. The docs characterize that token as long-term and indefinitely valid. The scrape API then accepts it as a Bearer token in the <code>Authorization</code> header. The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/product-detail" rel="noopener" target="_blank">Product Detail endpoint</a> documents <code>POST https://scrapeapi.pangolinfo.com/api/v1/scrape</code> with <code>parserName=amzProductDetail</code> and an ASIN or product URL.</p><p>That lifetime changes the design decision: do not treat the token like a short-lived browser session value. Check the current account guidance for how to replace or invalidate an exposed token; do not assume it will expire on its own.</p><h2 id="section-2">Put the credential on the server side</h2><p>A safe default is a three-part path: the user’s browser sends a request to your application backend; that backend authenticates the user, validates the requested operation, and calls Pangolinfo; then it returns only the result the user is allowed to see. The Pangolinfo key stays in a server environment variable or secret manager, not in the web bundle, local storage, a mobile app package, or a public repository.</p><p>For example, a Node route can keep the provider key on the server. This is a small pattern, not drop-in production code: add your framework’s session and authorization middleware, validate the input, handle timeouts and errors, and return only needed fields.</p><pre><code class="language-javascript">app.post(&#x27;/api/product-detail&#x27;, requireUser, async (req, res) =&gt; {
+  const asin = String(req.body.asin || &#x27;&#x27;).trim();
+  const site = String(req.body.site || &#x27;amz_us&#x27;).toLowerCase();
+
+  if (!/^[A-Z0-9]{10}$/.test(asin) || ![&#x27;amz_us&#x27;, &#x27;amz_uk&#x27;, &#x27;amz_de&#x27;, &#x27;amz_jp&#x27;].includes(site)) {
+    return res.status(400).json({ error: &#x27;Invalid product request&#x27; });
+  }
+
+  const upstream = await fetch(&#x27;https://scrapeapi.pangolinfo.com/api/v1/scrape&#x27;, {
+    method: &#x27;POST&#x27;,
+    headers: {
+      &#x27;Authorization&#x27;: `Bearer ${process.env.PANGOLINFO_API_KEY}`,
+      &#x27;Content-Type&#x27;: &#x27;application/json&#x27;
+    },
+    body: JSON.stringify({ parserName: &#x27;amzProductDetail&#x27;, site, content: asin, format: &#x27;json&#x27; })
+  });
+
+  const payload = await upstream.json();
+  res.status(upstream.status).json(payload);
+});</code></pre><p>The allowlist above is only an example; choose marketplaces and input forms that match your own product and the API’s current docs. Never accept an arbitrary upstream URL and forward it with your credential—that turns your endpoint into an open proxy.</p><h2 id="section-3">Protect your backend route too</h2><p>Moving the API key off the browser solves only the provider-secret problem. Your own endpoint still needs authentication, per-user authorization, rate limits and request-size limits. Restrict parser names and marketplace values, and validate ASINs or URLs before forwarding them. Otherwise, an anonymous visitor could spend your API allowance through your server.</p><p>Keep <code>Authorization</code> headers and full credential-bearing requests out of application logs, analytics, error traces and support tickets. Keep secrets out of client-side build variables: some frontend toolchains deliberately embed variables with public prefixes into downloadable JavaScript. CORS can limit which browser origins may read a response, but it does not turn a token shipped to a browser into a secret.</p><h2 id="section-4">When is a direct browser call reasonable?</h2><p>For a private local experiment where the user controls the machine and the credential is not shared, a direct call may be convenient—but the key is still visible to that user and to browser extensions or debugging tools. It is not a safe default for a public web app or a mobile app distributed to customers. If you offer “bring your own key,” explain where it is stored and whether it leaves the device; do not silently persist it or send it to your server.</p><p>For the basic request shape, see the <a href="https://blog.pangolinfo.com/articles/getting-started-amazon-scraping-api.html" rel="noopener" target="_blank">getting-started guide</a>. For current product details and account access, start with the <a href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a> and the <a href="https://docs.pangolinfo.com/en-api-reference/authApi/authApi" rel="noopener" target="_blank">official API reference</a>.</p><h2 id="section-5">A quick architecture check</h2><p>Before shipping, ask: Is the provider token absent from built JavaScript and mobile binaries? Does every request to your backend identify an authorized user? Are parser, site and input values constrained? Are request rates limited, and are secrets redacted from logs? If any answer is no, keep the call behind your server until the gap is closed.</p><p>The practical rule is simple: browsers can initiate product research, but a shared long-lived API key belongs on a trusted server boundary you operate.</p>
+</article>
+<div class="glass-card rounded-3xl p-8 mt-8"><h2 class="text-2xl font-bold mb-3 text-white">Explore the Amazon Scraper API</h2><p class="text-gray-300 mb-4">Review the current product details and official request documentation.</p><a class="text-accent-cyan hover:underline" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a></div>
+</div>
+<aside class="lg:col-span-1"><div class="sidebar-sticky space-y-6"><div class="glass-card rounded-2xl p-6"><h2 class="text-lg font-bold mb-4 text-white">In this article</h2><nav aria-label="Table of contents" class="space-y-1"><a class="toc-link" href="#section-1">What the documented flow tells you</a><a class="toc-link" href="#section-2">Put the credential on the server side</a><a class="toc-link" href="#section-3">Protect your backend route too</a><a class="toc-link" href="#section-4">When is a direct browser call reasonable?</a><a class="toc-link" href="#section-5">A quick architecture check</a></nav></div>
+<a class="glass-card rounded-2xl p-6 block product-card group" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-code text-white text-2xl"></i></div><h3 class="text-lg font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Amazon Scraper API</h3><p class="text-gray-400 text-sm">Review the current product details and official request documentation.</p></a></div></aside>
+</div></div></section>
+<!-- Footer -->
+<footer class="border-t border-white/10 bg-black/20 backdrop-blur-lg pt-16 pb-10 px-6 relative z-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<img alt="Pangolin Amazon Scraping API Logo" class="w-8 h-8 rounded" src="/assets/pangolinfo-logo-64.webp" width="32" height="32" loading="lazy" decoding="async">
+<span class="font-bold text-lg text-white">PANGOL<span style="color:#FF9900">INFO</span></span>
+</img></div>
+<div class="text-gray-300 mb-4">Professional Amazon scraping API and e-commerce data extraction
+                    solutions for businesses worldwide.</div>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Products</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amazon-scraper-api/" target="_blank">Amazon Scraping API</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amz-data-tracker/" target="_blank">AMZ Data
+                            Tracker</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Resources</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-index">API Documentation</a>
+</li>
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-api-reference/authApi/auth?playground=open">API Playground</a></li>
+<li><a class="hover:text-white" href="../index.html#articles">Blog Articles</a></li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Company</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/" target="_blank">Official Website</a></li>
+<li><a class="hover:text-white" href="https://tool.pangolinfo.com/">Console</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pangolin-scrapeapi-empower-your-ai-with-the-amazon-data-scraping-api/" target="_blank">Amazon Solutions</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-gray-500 text-sm">© 2025 Pangol Info Scrape API. All rights reserved.</div>
+<div class="text-gray-600 text-sm">Amazon Scraping API &amp; E-commerce Data Intelligence</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script>
+        // Table of Contents Active State
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const tocLink = document.querySelector(`.toc-link[href="#${id}"]`);
+
+                if (entry.intersectionRatio > 0) {
+                    document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
+                    if (tocLink) tocLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-100px 0px -66%' });
+
+        // Observe all headings
+        document.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+            observer.observe(heading);
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add copy buttons to all code blocks
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeBlocks = document.querySelectorAll('pre');
+
+            codeBlocks.forEach((pre, index) => {
+                // Wrap pre in a div for positioning
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-block-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                // Create copy button
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-code-btn';
+                copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                copyButton.setAttribute('data-code-index', index);
+
+                // Add click handler
+                copyButton.addEventListener('click', async function () {
+                    const code = pre.querySelector('code');
+                    const text = code.textContent;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+
+                        // Update button state
+                        copyButton.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
+                        copyButton.classList.add('copied');
+
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                            copyButton.classList.remove('copied');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        copyButton.innerHTML = '<i class="fas fa-times"></i><span>Failed</span>';
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                        }, 2000);
+                    }
+                });
+
+                wrapper.appendChild(copyButton);
+            });
+        });
+    </script>
+</body>
+</html>

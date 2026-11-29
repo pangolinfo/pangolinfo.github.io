@@ -5,13 +5,35 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Sat, 28 Nov 2026 19:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Mon, 30 Nov 2026 19:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://www.pangolinfo.com/wp-content/uploads/2025/06/Pangolin-LOGO-Scrape-API-.webp</url>
             <title>Pangol Info Scrape API Blog</title>
             <link>https://blog.pangolinfo.com/</link>
         </image>
+        <!-- Article: Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture -->
+        <item>
+            <title>Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html</guid>
+            <pubDate>Mon, 30 Nov 2026 19:00:00 +0800</pubDate>
+            <category>API Security</category>
+            <description>A practical browser-to-backend pattern for keeping a long-lived Amazon Scraper API token out of JavaScript, mobile packages, and public logs.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: Amazon 数据 API 能从浏览器直接调用吗？前端应用的密钥安全架构 -->
+        <item>
+            <title>Amazon 数据 API 能从浏览器直接调用吗？前端应用的密钥安全架构</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-browser-key-architecture.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-browser-key-architecture.html</guid>
+            <pubDate>Mon, 30 Nov 2026 19:00:00 +0800</pubDate>
+            <category>API 安全</category>
+            <description>用浏览器到后端的架构，将长期有效的 Amazon 数据 API token 留在服务器，避免进入 JavaScript、手机安装包和公开日志。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
         <!-- Article: Amazon Competitor Price Monitoring: SP-API or a Product-Page Data API? -->
         <item>
             <title>Amazon Competitor Price Monitoring: SP-API or a Product-Page Data API?</title>
