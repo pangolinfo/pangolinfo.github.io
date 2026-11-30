@@ -5,13 +5,33 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Mon, 30 Nov 2026 19:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://www.pangolinfo.com/wp-content/uploads/2025/06/Pangolin-LOGO-Scrape-API-.webp</url>
             <title>Pangol Info Scrape API Blog</title>
             <link>https://blog.pangolinfo.com/</link>
         </image>
+        <!-- Article: Amazon Scraper API Output Formats: JSON, Raw HTML, or Markdown? -->
+        <item>
+            <title>Amazon Scraper API Output Formats: JSON, Raw HTML, or Markdown?</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Choose JSON, Raw HTML, or Markdown by the downstream work your application needs to own.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+        <!-- Article: Amazon Scraper API 返回格式怎么选：JSON、Raw HTML 还是 Markdown？ -->
+        <item>
+            <title>Amazon Scraper API 返回格式怎么选：JSON、Raw HTML 还是 Markdown？</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-output-formats.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-output-formats.html</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>根据下游应用需要承担的工作，选择 JSON、Raw HTML 或 Markdown。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
         <!-- Article: Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture -->
         <item>
             <title>Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture</title>
