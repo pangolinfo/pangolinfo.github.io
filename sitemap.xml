@@ -99,6 +99,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html" />
   </url>
   <url>
+    <loc>https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" />
+  </url>
+  <url>
     <loc>https://blog.pangolinfo.com/articles/amazon-scraping-api-comprehensive-guide-2025.html</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraping-api-comprehensive-guide-2025.html" />
@@ -237,6 +244,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-output-formats.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html" />
+  </url>
+  <url>
+    <loc>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" />
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/zh/articles/amazon-scraping-api-comprehensive-guide-2025.html</loc>
