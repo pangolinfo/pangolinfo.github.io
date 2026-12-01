@@ -5,7 +5,7 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://blog.pangolinfo.com/assets/pangolinfo-icon.webp</url>
@@ -13,7 +13,29 @@
             <link>https://blog.pangolinfo.com/</link>
         </image>
         <!-- Article: Amazon Scraper API Output Formats: JSON, Raw HTML, or Markdown? -->
+                <!-- Article: Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser -->
         <item>
+            <title>Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html</guid>
+            <pubDate>Wed, 02 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Start with ASINs, keywords, categories, or ranking questions and choose the Amazon Scraper API parser that returns the right object — with current billing and validation checks.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: 第一次调用 Amazon API，应该先选哪个解析器？商品详情、关键词搜索、类目商品还是热卖榜？ -->
+        <item>
+            <title>第一次调用 Amazon API，应该先选哪个解析器？商品详情、关键词搜索、类目商品还是热卖榜？</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html</guid>
+            <pubDate>Wed, 02 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>从 ASIN、关键词、类目还是排名问题出发，选择真正能返回对的对象的 Amazon Scraper API 解析器，并核对当前计费与验证要点。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+<item>
             <title>Amazon Scraper API Output Formats: JSON, Raw HTML, or Markdown?</title>
             <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html</link>
             <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html</guid>

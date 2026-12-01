@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO Meta Tags -->
+<title>Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser</title>
+<meta content="Start with ASINs, keywords, categories, or ranking questions and choose the Amazon Scraper API parser that returns the right object — with current billing and validation checks." name="description"/>
+<meta content="Amazon Scraper API parser, Product Detail vs Keyword Search, Category Products vs Best Sellers, Amazon API integration, parser choice" name="keywords"/>
+<meta content="Pangol Info Scrape API" name="author"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser" property="og:title"/>
+<meta content="Start with ASINs, keywords, categories, or ranking questions and choose the Amazon Scraper API parser that returns the right object — with current billing and validation checks." property="og:description"/>
+<meta content="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" property="og:url"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-parser-choice-en.webp" property="og:image"/>
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-parser-choice-en.webp" name="twitter:image"/>
+<meta content="Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser" name="twitter:title"/>
+<meta content="Start with ASINs, keywords, categories, or ranking questions and choose the Amazon Scraper API parser that returns the right object — with current billing and validation checks." name="twitter:description"/>
+<!-- Canonical URL -->
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" rel="canonical"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" hreflang="en" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" hreflang="x-default" rel="alternate"/>
+<!-- Schema.org Article Markup -->
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser",
+  "description": "Start with ASINs, keywords, categories, or ranking questions and choose the Amazon Scraper API parser that returns the right object — with current billing and validation checks.",
+  "author": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.pangolinfo.com/assets/pangolinfo-icon.webp"
+    }
+  },
+  "image": [
+    "https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-parser-choice-en.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html"
+  },
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02"
+}
+    </script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pangolin: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49'
+                        },
+                        accent: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #030712;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .liquid-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            border-radius: 50%;
+            animation: blob 10s infinite alternate;
+        }
+
+        @keyframes blob {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Article Styles */
+        article {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        article h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            color: #38bdf8;
+            scroll-margin-top: 100px;
+        }
+
+        article h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            color: #a855f7;
+            scroll-margin-top: 100px;
+        }
+
+        article p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        article ul,
+        article ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        article li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        article code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #ffa726;
+        }
+
+        article pre {
+            background: #1e293b !important;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            scrollbar-color: #475569 #1e293b;
+            scrollbar-width: thin;
+        }
+
+        article pre::-webkit-scrollbar { height: 10px; }
+        article pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb { background: #475569; border: 2px solid #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        article pre::-webkit-scrollbar-corner { background: #1e293b; }
+
+        article pre code {
+            background: none;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        /* Table of Contents Styles */
+        .toc-link {
+            display: block;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .toc-link:hover {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .toc-link.active {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            font-weight: 600;
+        }
+
+        .toc-link-sub {
+            padding-left: 24px;
+            font-size: 13px;
+        }
+
+        /* Sticky Sidebar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Code Copy Button */
+        .code-block-wrapper {
+            position: relative;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .code-block-wrapper:hover .copy-code-btn {
+            opacity: 1;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .copy-code-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #10b981;
+        }
+
+        .copy-code-btn i {
+            font-size: 14px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .topic-cluster-nav h2 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.3; color: #38bdf8; }
+        .topic-cluster-nav p { margin-bottom: 0.5rem; }
+        .topic-cluster-nav li { margin-bottom: 0; }
+        .topic-cluster-nav a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+</style>
+<link rel="icon" href="/assets/pangolinfo-icon-32.webp" type="image/webp" sizes="32x32">
+<link rel="icon" href="/Pangolin.ico" type="image/x-icon">
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-white">
+<div class="liquid-wrapper">
+<div class="blob bg-accent-purple w-96 h-96 top-0 left-0 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-cyan w-96 h-96 top-0 right-0 translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-pink w-96 h-96 bottom-0 left-20 translate-y-1/2 mix-blend-multiply"></div>
+<div class="blob bg-pangolin-500 w-80 h-80 bottom-20 right-20 mix-blend-multiply"></div>
+</div>
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+<div class="glass-card rounded-full mt-4 mx-auto w-full min-w-0 max-w-[min(72rem,100vw)] px-6 py-3 flex justify-between items-center">
+<a class="flex items-center gap-3 min-w-0 md:shrink-0" href="/index.html">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full min-w-0" width="182" height="36" decoding="async" />
+</a>
+<div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+<a class="nav-link hover:text-white transition" href="/index.html#home">Home</a>
+<a class="nav-link hover:text-white transition" href="/index.html#solutions">Solutions</a>
+<a class="nav-link hover:text-white transition" href="/index.html#use-cases">Use Cases</a>
+<a class="nav-link hover:text-white transition" href="/blog.html">Blog</a>
+<a class="nav-link hover:text-white transition" href="https://docs.pangolinfo.com/en-index">Docs</a>
+<a class="nav-link hover:text-white transition" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Language Switcher -->
+<div class="language-switcher">
+<a class="language-btn" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html">
+<span>🇨🇳</span>
+<span>中文</span>
+</a>
+</div>
+<!-- Get API Key Button -->
+<a class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-semibold transition hover:shadow-lg hover:shadow-accent-cyan/20" href="https://tool.pangolinfo.com/">
+                    Get API Key
+                </a>
+</div>
+</div>
+</nav>
+<!-- Article Header -->
+<section class="relative pt-40 pb-12 px-6"><div class="max-w-7xl mx-auto text-center">
+<div class="inline-block mb-4 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-accent-cyan tracking-wider uppercase">Amazon API · Integration Guide</div>
+<h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser</h1>
+<p class="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">Start with ASINs, keywords, categories, or ranking questions and choose the Amazon Scraper API parser that returns the right object — with current billing and validation checks.</p>
+<div class="flex items-center justify-center gap-6 text-sm text-gray-400"><time datetime="2026-12-02">December 2, 2026</time><span><i class="far fa-clock mr-2"></i>8 min read</span><span><i class="far fa-user mr-2"></i>Pangol Info Team</span></div>
+</div></section>
+<!-- Article Content with Sidebar -->
+<section class="relative px-6 pb-20"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2"><article class="glass-card rounded-3xl p-8 md:p-12">
+<figure class="mb-8"><img alt="Diagram showing four Amazon parser choices: Product Detail for one ASIN, Keyword Search for shopper words, Category Products for the shelf, and Best Sellers for the rank." class="w-full rounded-2xl border border-white/10" loading="eager" src="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-parser-choice-en.webp" width="2100" height="900" fetchpriority="high" decoding="async" srcset="/assets/article-covers/amazon-scraper-api-parser-choice-en-1024.webp 1024w, /assets/article-covers/amazon-scraper-api-parser-choice-en.webp 2100w" sizes="(max-width: 640px) calc(100vw - 112px), (max-width: 1024px) calc(100vw - 96px), 928px"/><figcaption class="text-sm text-gray-400 mt-3 text-center">Choose the parser that returns the object your decision needs — ASIN, keyword, shelf, or rank.</figcaption></figure>
+<p class="text-xl text-gray-300 font-medium mb-8">The Amazon Scraper API is one endpoint with several parsers, and each parser answers a different question. Choosing the wrong one does not just waste a request: it returns the wrong object for the decision you meant to make. Start with what you already have — an ASIN, a keyword, a category, or a ranking question — and the parser choice becomes much simpler.</p>
+<h2 id="section-1">Start with the object you need, not the most data</h2><p>The official <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/overview" rel="noopener" target="_blank">Amazon Scraper API overview</a> groups the scraper suite around ten endpoint types, with the core scraper parsers covering product detail, keyword search, category products, seller products, Best Sellers, and New Releases. The <a href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API page</a> presents them as six Amazon-native parsers for six different objects: a product page, a search result, a category shelf, a seller storefront, a Best Sellers list, and a New Releases list.</p><p>That framing matters because the parsers do not return the same record with slightly different labels. Product Detail returns a single product&#x27;s fields for one ASIN. Keyword Search returns ranked results for a shopper query, including organic and sponsored positions. Category Products returns the products on a category node. Best Sellers returns a ranked list for a category. If you ask for a list when you need one product, or for one product when you need the market, the response shape will not fit the workflow — no matter how complete it looks.</p><p>A useful first question is: what do I have today, and what decision will I make with the answer? The sections below follow that order.</p><h2 id="section-2">Choose Product Detail when you already have ASINs</h2><p>If your workflow starts with ASINs — a watchlist, a supplier list, or candidates from an earlier step — begin with Product Detail (<code>parserName=amzProductDetail</code>). The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/product-detail" rel="noopener" target="_blank">Product Detail reference</a> describes it as collecting product details for a target ASIN with synchronous responses or asynchronous callbacks.</p><p>This is the right first call when the decision is about a specific product: confirm price, availability, seller, rating, impressions, or content before you act on it. The parsed result is organised around <code>data.json[].data.results[]</code>, with fields such as ASIN, title, price, seller, rating, images, and delivery context. That makes it a natural validation step after discovery, not a discovery tool on its own.</p><p>Two practical boundaries apply. First, an explicit &quot;ASIN not found on this marketplace&quot; response uses status code 9204 and normally still charges by the documented rate — check <code>pointCost</code> rather than assuming a failed lookup is free. Do not retry the same marketplace and ASIN automatically; check the marketplace and identifier instead, since the ASIN may exist elsewhere. Second, a structured response is not automatically a ready product record: validate the fields your feature needs and decide how missing values are handled. The companion guide, <a href="https://blog.pangolinfo.com/articles/a-json-response-is-not-yet-a-product-record.html" rel="noopener" target="_blank">A JSON Response Is Not Yet a Product Record</a>, covers that validation step in detail.</p><h2 id="section-3">Choose Keyword Search when you start from shopper language</h2><p>If you start with words rather than products — a keyword, a use case, or a category term a shopper typed — Keyword Search (<code>parserName=amzKeyword</code>) is the parser that matches. The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/keyword-search" rel="noopener" target="_blank">Keyword Search reference</a> collects keyword search results with synchronous or asynchronous delivery.</p><p>The reason to choose it is position, not just presence. Keyword Search results carry position, page, sponsored status, and product metadata for each result, so you can see what shoppers can actually see for that query. That makes it the right call for questions about visibility, competition, or assortment for a term: which products surface, where sponsored placements appear, and how the shelf looks for that language.</p><p>It is less suited to answering &quot;what exactly is this ASIN&#x27;s full product page today?&quot; For that, take the ASINs from search as candidates and then validate the shortlist with Product Detail. The workflow guide, <a href="https://blog.pangolinfo.com/articles/amazon-keyword-search-asin-shortlist.html" rel="noopener" target="_blank">From Amazon Keyword Search to an ASIN Shortlist</a>, shows how to screen candidates before spending the next call on a single product.</p><h2 id="section-4">Choose Category or Best Sellers when you need the shelf, not a page</h2><p>Category Products (<code>parserName=amzProductOfCategory</code>) and Best Sellers (<code>parserName=amzBestSellers</code>) look similar because both return lists, but they answer different questions.</p><p>Category Products is the shelf view. The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/category-products" rel="noopener" target="_blank">Category Products reference</a> takes a category node ID and returns the products on that node with ASIN, title, price, star rating, rating count, and image. Use it when the decision is about supply and structure: how dense the category is, what price band dominates, or which products define the shelf you are entering.</p><p>Best Sellers is the ranked view. The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/best-sellers" rel="noopener" target="_blank">Best Sellers reference</a> takes a best-seller category keyword and returns a ranked list whose records include <code>rank</code> alongside title, price, and ratings. Use it when the decision is about leadership and movement: who leads the category today, and whether the products you track still hold their position.</p><p>The distinction is easy to miss in a demo and expensive in production. A category list tells you what is on the shelf; a Best Sellers list tells you what Amazon is lifting to the top of that shelf. If your workflow needs the second signal, call the ranked parser — do not infer rank from category order. Record the parser, marketplace, and request context with every observation so later comparisons stay honest; the guide on <a href="https://blog.pangolinfo.com/articles/api-observation-timestamps-and-data-freshness.html" rel="noopener" target="_blank">API timestamps and data freshness</a> explains how to keep <code>observed_at</code> separate from the time your system received the response.</p><h2 id="section-5">Compare cost the moment you choose a parser</h2><p>Parser choice is also a cost choice, and the overview&#x27;s billing table makes that explicit. Among the core scraper parsers, Product Detail JSON, Keyword Search, Category Products, Seller Products, Best Sellers, and New Releases are each listed at 1 credit per request. That is the documented rate; the actual charge for any request is the <code>pointCost</code> returned with it.</p><p>Two neighbouring endpoints change the maths and are worth naming so they are not mistaken for the same call. Delivery Time JSON is listed at 2 credits per request, which is why it should be called only when delivery promises are the decision. The separate Amazon Review API charges Reviews JSON at 5 credits per page, with <code>pageCount</code> from 1 to 10, because review-page collection is a different data object from the main scraper parsers. The comparison, <a href="https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html" rel="noopener" target="_blank">Amazon Review API vs Product API: Which One Should You Use?</a>, helps decide when review collection belongs in the workflow at all.</p><p>If your job needs callback delivery rather than waiting for a response, the documented asynchronous flow returns JSON only, so parser and format decisions must be made together. For the format side of that decision, see <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html" rel="noopener" target="_blank">Amazon Scraper API Output Formats: JSON, Raw HTML, or Markdown?</a>. For workload maths, the <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-credit-planning.html" rel="noopener" target="_blank">credit-planning guide</a> shows how monthly volume follows from ASIN count and refresh cadence once the parser is fixed.</p><h2 id="section-6">A small test before you commit</h2><p>Do not commit a workflow to a parser based on one successful example. Take a small representative sample from the actual job: one ASIN you trust for Product Detail, one keyword that matters for Keyword Search, one category node for Category Products, and one category keyword for Best Sellers. Keep the marketplace the same where you can, and record the <code>site</code>, ZIP context, and timestamp for each call.</p><p>The references document <code>bizContext.zipcode</code> as optional: when supplied it must match the site&#x27;s country, and when omitted the backend selects one for the marketplace. Response context, including <code>data.zipcode</code>, is what tells you which context the observation actually used — preserve it rather than assuming a delivery promise applies everywhere.</p><p>Then judge each response against the decision, not against field count. Did Product Detail confirm the fields you needed for that product? Did Keyword Search show the positions and sponsored context you need to interpret the shelf? Did Category Products or Best Sellers return the list shape your dashboard or alert rule actually consumes? If the answer is no, the parser — not the volume — is the problem to fix.</p><p>The product page and <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/overview" rel="noopener" target="_blank">official documentation</a> are the right places to confirm the current parser list, request parameters, and rates before implementation. The best first call is the one whose output matches the question you already have.</p>
+</article>
+<div class="glass-card rounded-3xl p-8 mt-8"><h2 class="text-2xl font-bold mb-3 text-white">Explore the Amazon Scraper API</h2><p class="text-gray-300 mb-4">Review the current product details and official request documentation.</p><a class="text-accent-cyan hover:underline" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a></div>
+</div>
+<aside class="lg:col-span-1"><div class="sidebar-sticky space-y-6"><div class="glass-card rounded-2xl p-6"><h2 class="text-lg font-bold mb-4 text-white">In this article</h2><nav aria-label="Table of contents" class="space-y-1"><a class="toc-link" href="#section-1">Start with the object you need, not the most data</a><a class="toc-link" href="#section-2">Choose Product Detail when you already have ASINs</a><a class="toc-link" href="#section-3">Choose Keyword Search when you start from shopper language</a><a class="toc-link" href="#section-4">Choose Category or Best Sellers when you need the shelf, not a page</a><a class="toc-link" href="#section-5">Compare cost the moment you choose a parser</a><a class="toc-link" href="#section-6">A small test before you commit</a></nav></div>
+<a class="glass-card rounded-2xl p-6 block product-card group" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-code text-white text-2xl"></i></div><h3 class="text-lg font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Amazon Scraper API</h3><p class="text-gray-400 text-sm">Review the current product details and official request documentation.</p></a></div></aside>
+</div></div></section>
+<!-- Footer -->
+<footer class="border-t border-white/10 bg-black/20 backdrop-blur-lg pt-16 pb-10 px-6 relative z-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full" width="203" height="40" loading="lazy" decoding="async" />
+</img></div>
+<div class="text-gray-300 mb-4">Professional Amazon scraping API and e-commerce data extraction
+                    solutions for businesses worldwide.</div>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Products</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amazon-scraper-api/" target="_blank">Amazon Scraping API</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amz-data-tracker/" target="_blank">AMZ Data
+                            Tracker</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Resources</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-index">API Documentation</a>
+</li>
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-api-reference/authApi/auth?playground=open">API Playground</a></li>
+<li><a class="hover:text-white" href="../index.html#articles">Blog Articles</a></li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Company</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/" target="_blank">Official Website</a></li>
+<li><a class="hover:text-white" href="https://tool.pangolinfo.com/">Console</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pangolin-scrapeapi-empower-your-ai-with-the-amazon-data-scraping-api/" target="_blank">Amazon Solutions</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-gray-500 text-sm">© 2025 Pangol Info Scrape API. All rights reserved.</div>
+<div class="text-gray-600 text-sm">Amazon Scraping API &amp; E-commerce Data Intelligence</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script>
+        // Table of Contents Active State
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const tocLink = document.querySelector(`.toc-link[href="#${id}"]`);
+
+                if (entry.intersectionRatio > 0) {
+                    document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
+                    if (tocLink) tocLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-100px 0px -66%' });
+
+        // Observe all headings
+        document.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+            observer.observe(heading);
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add copy buttons to all code blocks
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeBlocks = document.querySelectorAll('pre');
+
+            codeBlocks.forEach((pre, index) => {
+                // Wrap pre in a div for positioning
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-block-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                // Create copy button
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-code-btn';
+                copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                copyButton.setAttribute('data-code-index', index);
+
+                // Add click handler
+                copyButton.addEventListener('click', async function () {
+                    const code = pre.querySelector('code');
+                    const text = code.textContent;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+
+                        // Update button state
+                        copyButton.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
+                        copyButton.classList.add('copied');
+
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                            copyButton.classList.remove('copied');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        copyButton.innerHTML = '<i class="fas fa-times"></i><span>Failed</span>';
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                        }, 2000);
+                    }
+                });
+
+                wrapper.appendChild(copyButton);
+            });
+        });
+    </script>
+</body>
+</html>
