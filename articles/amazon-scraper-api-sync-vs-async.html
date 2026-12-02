@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO Meta Tags -->
+<title>Sync or Callback: When to Use the Amazon Scraper API's Async Mode?</title>
+<meta content="Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID first and POSTs the result later. Choose by how long your job can wait, with JSON-only, billing, and webhook requirements." name="description"/>
+<meta content="Amazon Scraper API sync vs async, callbackUrl, taskId, webhook, callback delivery, async API" name="keywords"/>
+<meta content="Pangol Info Scrape API" name="author"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="Sync or Callback: When to Use the Amazon Scraper API's Async Mode?" property="og:title"/>
+<meta content="Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID first and POSTs the result later. Choose by how long your job can wait, with JSON-only, billing, and webhook requirements." property="og:description"/>
+<meta content="https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html" property="og:url"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-sync-vs-async-en.webp" property="og:image"/>
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-sync-vs-async-en.webp" name="twitter:image"/>
+<meta content="Sync or Callback: When to Use the Amazon Scraper API's Async Mode?" name="twitter:title"/>
+<meta content="Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID first and POSTs the result later. Choose by how long your job can wait, with JSON-only, billing, and webhook requirements." name="twitter:description"/>
+<!-- Canonical URL -->
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html" rel="canonical"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html" hreflang="en" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-sync-vs-async.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html" hreflang="x-default" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html" hreflang="en" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html" hreflang="x-default" rel="alternate"/>
+<!-- Schema.org Article Markup -->
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Sync or Callback: When to Use the Amazon Scraper API's Async Mode?",
+  "description": "Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID first and POSTs the result later. Choose by how long your job can wait, with JSON-only, billing, and webhook requirements.",
+  "author": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.pangolinfo.com/assets/pangolinfo-icon.webp"
+    }
+  },
+  "image": [
+    "https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-sync-vs-async-en.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html"
+  },
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03"
+}
+    </script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pangolin: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49'
+                        },
+                        accent: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #030712;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .liquid-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            border-radius: 50%;
+            animation: blob 10s infinite alternate;
+        }
+
+        @keyframes blob {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Article Styles */
+        article {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        article h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            color: #38bdf8;
+            scroll-margin-top: 100px;
+        }
+
+        article h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            color: #a855f7;
+            scroll-margin-top: 100px;
+        }
+
+        article p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        article ul,
+        article ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        article li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        article code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #ffa726;
+        }
+
+        article pre {
+            background: #1e293b !important;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            scrollbar-color: #475569 #1e293b;
+            scrollbar-width: thin;
+        }
+
+        article pre::-webkit-scrollbar { height: 10px; }
+        article pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb { background: #475569; border: 2px solid #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        article pre::-webkit-scrollbar-corner { background: #1e293b; }
+
+        article pre code {
+            background: none;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        /* Table of Contents Styles */
+        .toc-link {
+            display: block;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .toc-link:hover {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .toc-link.active {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            font-weight: 600;
+        }
+
+        .toc-link-sub {
+            padding-left: 24px;
+            font-size: 13px;
+        }
+
+        /* Sticky Sidebar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Code Copy Button */
+        .code-block-wrapper {
+            position: relative;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .code-block-wrapper:hover .copy-code-btn {
+            opacity: 1;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .copy-code-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #10b981;
+        }
+
+        .copy-code-btn i {
+            font-size: 14px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .topic-cluster-nav h2 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.3; color: #38bdf8; }
+        .topic-cluster-nav p { margin-bottom: 0.5rem; }
+        .topic-cluster-nav li { margin-bottom: 0; }
+        .topic-cluster-nav a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+</style>
+<link rel="icon" href="/assets/pangolinfo-icon-32.webp" type="image/webp" sizes="32x32">
+<link rel="icon" href="/Pangolin.ico" type="image/x-icon">
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-white">
+<div class="liquid-wrapper">
+<div class="blob bg-accent-purple w-96 h-96 top-0 left-0 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-cyan w-96 h-96 top-0 right-0 translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-pink w-96 h-96 bottom-0 left-20 translate-y-1/2 mix-blend-multiply"></div>
+<div class="blob bg-pangolin-500 w-80 h-80 bottom-20 right-20 mix-blend-multiply"></div>
+</div>
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+<div class="glass-card rounded-full mt-4 mx-auto w-full min-w-0 max-w-[min(72rem,100vw)] px-6 py-3 flex justify-between items-center">
+<a class="flex items-center gap-3 min-w-0 md:shrink-0" href="/index.html">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full min-w-0" width="182" height="36" decoding="async" />
+</a>
+<div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+<a class="nav-link hover:text-white transition" href="/index.html#home">Home</a>
+<a class="nav-link hover:text-white transition" href="/index.html#solutions">Solutions</a>
+<a class="nav-link hover:text-white transition" href="/index.html#use-cases">Use Cases</a>
+<a class="nav-link hover:text-white transition" href="/blog.html">Blog</a>
+<a class="nav-link hover:text-white transition" href="https://docs.pangolinfo.com/en-index">Docs</a>
+<a class="nav-link hover:text-white transition" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Language Switcher -->
+<div class="language-switcher">
+<a class="language-btn" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html">
+<span>🇨🇳</span>
+<span>中文</span>
+</a>
+</div>
+<!-- Get API Key Button -->
+<a class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-semibold transition hover:shadow-lg hover:shadow-accent-cyan/20" href="https://tool.pangolinfo.com/">
+                    Get API Key
+                </a>
+</div>
+</div>
+</nav>
+<!-- Article Header -->
+<section class="relative pt-40 pb-12 px-6"><div class="max-w-7xl mx-auto text-center">
+<div class="inline-block mb-4 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-accent-cyan tracking-wider uppercase">Amazon API · Integration Guide</div>
+<h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">Sync or Callback: When to Use the Amazon Scraper API&#x27;s Async Mode?</h1>
+<p class="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID first and POSTs the result later. Choose by how long your job can wait, with JSON-only, billing, and webhook requirements.</p>
+<div class="flex items-center justify-center gap-6 text-sm text-gray-400"><time datetime="2026-12-03">December 3, 2026</time><span><i class="far fa-clock mr-2"></i>8 min read</span><span><i class="far fa-user mr-2"></i>Pangol Info Team</span></div>
+</div></section>
+<!-- Article Content with Sidebar -->
+<section class="relative px-6 pb-20"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2"><article class="glass-card rounded-3xl p-8 md:p-12">
+<figure class="mb-8"><img alt="Diagram showing sync versus callback delivery: same request for immediate answer, endpoint POST for later result, task ID first." class="w-full rounded-2xl border border-white/10" loading="eager" src="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-sync-vs-async-en.webp" width="2100" height="900" fetchpriority="high" decoding="async" srcset="/assets/article-covers/amazon-scraper-api-sync-vs-async-en-1024.webp 1024w, /assets/article-covers/amazon-scraper-api-sync-vs-async-en.webp 2100w" sizes="(max-width: 640px) calc(100vw - 112px), (max-width: 1024px) calc(100vw - 96px), 928px"/><figcaption class="text-sm text-gray-400 mt-3 text-center">Sync now or callback later — match delivery to how long your job can wait.</figcaption></figure>
+<p class="text-xl text-gray-300 font-medium mb-8">Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID and posts the parsed JSON to your endpoint when it is ready. The choice is about how long your job can wait, not about which fields you get.</p>
+<h2 id="section-1">One endpoint, two ways to get the result</h2><p>The <a href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a> uses the same endpoint for both delivery modes: <code>POST https://scrapeapi.pangolinfo.com/api/v1/scrape</code> with a Bearer token. The difference is whether you send <code>bizContext.callbackUrl</code>.</p><p>When you omit <code>bizContext.callbackUrl</code>, the API responds directly with the parsed result. When you send <code>bizContext.callbackUrl</code>, the API accepts the job, returns a <code>taskId</code>, and later POSTs the parsed result to your reachable URL. The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/product-detail" rel="noopener" target="_blank">Product Detail reference</a> documents it plainly: &quot;Use async for batch jobs without holding HTTP connections open. Send bizContext.callbackUrl, a publicly reachable callback URL, to the same endpoint. Omit it for synchronous responses.&quot;</p><p>A useful first question is: does your workflow need the answer before this HTTP request ends? If yes, start with sync. If the job is a batch that outlives one request, callback delivery fits. The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/amazonAsyncAPI" rel="noopener" target="_blank">async overview</a> groups the six main parsers — Product Detail, Keyword Search, Category Products, Seller Products, Best Sellers, and New Releases — under the same callback pattern.</p><h2 id="section-2">Use sync when you need the answer now</h2><p>Choose synchronous mode when the caller is waiting on the result: a single-ASIN lookup to confirm price or availability, an interactive check in a dashboard or alert rule, or a quick validation of whether the parser returns the fields your feature needs. You get <code>code: 0</code> and <code>data.json[].data.results[]</code> in the response, with <code>pointCost</code> reporting the charge for that request.</p><p>Sync also keeps failure handling simple. An HTTP error, a non-zero <code>code</code>, or an empty <code>results</code> array is visible in the response you are already handling. There is no second delivery to receive, no webhook to acknowledge, and no task to reconcile later. For the first test with your own ASINs or keywords — including on the 60 monthly free credits — sync is the fastest way to see whether the output matches the decision.</p><p>That does not make a successful sync response automatically ready for business use. Validate the fields your feature requires and decide how missing values are handled. The companion guide, <a href="https://blog.pangolinfo.com/articles/a-json-response-is-not-yet-a-product-record.html" rel="noopener" target="_blank">A JSON Response Is Not Yet a Product Record</a>, covers that separate validation step. Record the request context with every observation so later comparisons stay honest; the guide on <a href="https://blog.pangolinfo.com/articles/api-observation-timestamps-and-data-freshness.html" rel="noopener" target="_blank">API timestamps and data freshness</a> explains how to keep observation time separate from receipt time.</p><h2 id="section-3">Use callback when the job outlives one HTTP request</h2><p>Choose callback delivery when you submit many requests and process results as a pipeline: a nightly refresh of a watchlist, a keyword shelf collected across dozens of terms, or a category harvest that takes longer than a single response should hold open. The API returns a submission response shaped like <code>{ &quot;code&quot;: 0, &quot;message&quot;: &quot;ok&quot;, &quot;data&quot;: { &quot;taskId&quot;: &quot;example-task-id&quot; } }</code>, and the parsed result arrives later at your callback URL.</p><p>The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/amazonAsyncAPI" rel="noopener" target="_blank">Async API documentation</a> positions this variant for high-concurrency workloads, with the documentation noting 100+ concurrent requests per account. That matters only if your job actually sends that volume; for a handful of ASINs, the simpler question is whether your system has a reachable endpoint ready to receive callbacks at all. If it does not, sync remains the honest choice even for a larger list you send sequentially.</p><p>Parser choice comes first, delivery mode second. If you have not yet decided which object to collect, see <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" rel="noopener" target="_blank">parser choice</a>: Product Detail for an ASIN, Keyword Search for shopper words, Category Products for the shelf, or Best Sellers for the rank. Once the parser is fixed, callback delivery carries the same parsed object through a different transport.</p><h2 id="section-4">What changes in the async contract</h2><p>Async delivery changes more than timing. Three differences are easy to miss and expensive in production.</p><p>First, format is fixed. &quot;Async requires format=json; zipcode remains available,&quot; the Product Detail reference states. If your workflow needs Raw HTML or Markdown, it cannot use callback delivery. For the format side of that decision, see <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html" rel="noopener" target="_blank">Output Formats: JSON, Raw HTML, or Markdown?</a>. If you need named fields, JSON is already the expected choice; if you deliberately own custom extraction from markup, stay synchronous.</p><p>Second, the callback payload is not the sync <code>data.json</code> wrapper. The reference describes the result callback as: &quot;Callback data is the parsed result directly, rather than the synchronous data.json array wrapper. taskId and pointCost are top-level fields.&quot; Your callback handler should therefore read the parsed result from the callback body itself, not expect <code>data.json[0].data.results[]</code> in the same place.</p><p>Third, billing settles differently. The docs state: &quot;JSON: 1 point per successful fetch. Async supports JSON only; pointCost reports the final charge. Async reserves points and settles at completion. No-content fetches release reserved points; callback delivery failures after parsing do not refund the completed fetch.&quot; That is the documented comparison for the main scraper parsers. For monthly volume maths once delivery is fixed, the <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-credit-planning.html" rel="noopener" target="_blank">credit-planning guide</a> shows how ASIN count and refresh cadence set the total; check the live pricing page for current plan terms.</p><h2 id="section-5">What your callback endpoint has to do</h2><p>A callback is a second API contract your system must honour. The reference is explicit: the result is POSTed as JSON to <code>callbackUrl</code>, and &quot;Your endpoint MUST return HTTP 2xx to acknowledge receipt; non-2xx triggers automatic retries.&quot; Failed deliveries are retried, which means your handler must be idempotent — processing the same <code>taskId</code> twice must not create two business records.</p><p>In practice, the receiver examples in the documentation follow a simple pattern: accept POST at your <code>/callback</code> path, read <code>code</code>, <code>taskId</code>, <code>pointCost</code>, and <code>data</code>, log or save the result, and only then return 2xx. If <code>code</code> is not <code>0</code>, handle it as a failed fetch rather than as an empty product list. Save the result or enqueue it reliably before acknowledging; acknowledging first and saving later turns a retried delivery into a lost result.</p><p>Your <code>callbackUrl</code> must be publicly reachable — a local address or a temporarily tunnelled port will not receive the POST. That requirement alone rules out callback delivery for a laptop prototype or an AI agent that only has an outbound HTTP client. Agents and front-end apps that cannot accept inbound webhooks should use sync, or put a small server in front that can receive and acknowledge callbacks on their behalf.</p><h2 id="section-6">A small test before you commit</h2><p>Do not commit a workflow to callback delivery based on the submission response alone. A <code>taskId</code> proves acceptance, not that the parsed result will pass validation. Test both modes against the same small sample: one ASIN you trust, one keyword that matters, with the same marketplace and ZIP context where you can.</p><p>For the sync leg, confirm that <code>data.json[].data.results[]</code> contains the fields your feature needs and note the returned <code>pointCost</code>. For the async leg, confirm that the submission returns a <code>taskId</code>, that the callback arrives as JSON with top-level <code>taskId</code> and <code>pointCost</code>, that your handler returns 2xx, and that a repeated delivery for the same <code>taskId</code> is handled without duplication. Keep the parser, <code>site</code>, ZIP context, and timestamps with every observation.</p><p>Then judge by workflow, not by novelty. If the caller needs the answer in the same request, sync wins. If the job is a batch where holding a connection open is the problem, callback wins — provided your endpoint is reachable, idempotent, and returns 2xx reliably. The product page and <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/overview" rel="noopener" target="_blank">official documentation</a> are the right places to confirm the current request options and rates before implementation.</p>
+</article>
+<div class="glass-card rounded-3xl p-8 mt-8"><h2 class="text-2xl font-bold mb-3 text-white">Explore the Amazon Scraper API</h2><p class="text-gray-300 mb-4">Review the current product details and official request documentation.</p><a class="text-accent-cyan hover:underline" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a></div>
+</div>
+<aside class="lg:col-span-1"><div class="sidebar-sticky space-y-6"><div class="glass-card rounded-2xl p-6"><h2 class="text-lg font-bold mb-4 text-white">In this article</h2><nav aria-label="Table of contents" class="space-y-1"><a class="toc-link" href="#section-1">One endpoint, two ways to get the result</a><a class="toc-link" href="#section-2">Use sync when you need the answer now</a><a class="toc-link" href="#section-3">Use callback when the job outlives one HTTP request</a><a class="toc-link" href="#section-4">What changes in the async contract</a><a class="toc-link" href="#section-5">What your callback endpoint has to do</a><a class="toc-link" href="#section-6">A small test before you commit</a></nav></div>
+<a class="glass-card rounded-2xl p-6 block product-card group" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-code text-white text-2xl"></i></div><h3 class="text-lg font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Amazon Scraper API</h3><p class="text-gray-400 text-sm">Review the current product details and official request documentation.</p></a></div></aside>
+</div></div></section>
+<!-- Footer -->
+<footer class="border-t border-white/10 bg-black/20 backdrop-blur-lg pt-16 pb-10 px-6 relative z-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full" width="203" height="40" loading="lazy" decoding="async" />
+</img></div>
+<div class="text-gray-300 mb-4">Professional Amazon scraping API and e-commerce data extraction
+                    solutions for businesses worldwide.</div>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Products</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amazon-scraper-api/" target="_blank">Amazon Scraping API</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amz-data-tracker/" target="_blank">AMZ Data
+                            Tracker</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Resources</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-index">API Documentation</a>
+</li>
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-api-reference/authApi/auth?playground=open">API Playground</a></li>
+<li><a class="hover:text-white" href="../index.html#articles">Blog Articles</a></li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Company</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/" target="_blank">Official Website</a></li>
+<li><a class="hover:text-white" href="https://tool.pangolinfo.com/">Console</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pangolin-scrapeapi-empower-your-ai-with-the-amazon-data-scraping-api/" target="_blank">Amazon Solutions</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-gray-500 text-sm">© 2025 Pangol Info Scrape API. All rights reserved.</div>
+<div class="text-gray-600 text-sm">Amazon Scraping API &amp; E-commerce Data Intelligence</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script>
+        // Table of Contents Active State
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const tocLink = document.querySelector(`.toc-link[href="#${id}"]`);
+
+                if (entry.intersectionRatio > 0) {
+                    document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
+                    if (tocLink) tocLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-100px 0px -66%' });
+
+        // Observe all headings
+        document.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+            observer.observe(heading);
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add copy buttons to all code blocks
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeBlocks = document.querySelectorAll('pre');
+
+            codeBlocks.forEach((pre, index) => {
+                // Wrap pre in a div for positioning
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-block-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                // Create copy button
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-code-btn';
+                copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                copyButton.setAttribute('data-code-index', index);
+
+                // Add click handler
+                copyButton.addEventListener('click', async function () {
+                    const code = pre.querySelector('code');
+                    const text = code.textContent;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+
+                        // Update button state
+                        copyButton.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
+                        copyButton.classList.add('copied');
+
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                            copyButton.classList.remove('copied');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        copyButton.innerHTML = '<i class="fas fa-times"></i><span>Failed</span>';
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                        }, 2000);
+                    }
+                });
+
+                wrapper.appendChild(copyButton);
+            });
+        });
+    </script>
+</body>
+</html>

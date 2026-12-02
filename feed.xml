@@ -5,7 +5,7 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://blog.pangolinfo.com/assets/pangolinfo-icon.webp</url>
@@ -14,7 +14,29 @@
         </image>
         <!-- Article: Amazon Scraper API Output Formats: JSON, Raw HTML, or Markdown? -->
                 <!-- Article: Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser -->
+                <!-- Article: Sync or Callback: When to Use the Amazon Scraper API's Async Mode? -->
         <item>
+            <title>Sync or Callback: When to Use the Amazon Scraper API&#x27;s Async Mode?</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html</guid>
+            <pubDate>Thu, 03 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID first and POSTs the result later. Choose by how long your job can wait, with JSON-only, billing, and webhook requirements.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: 同步还是回调：Amazon Scraper API 的异步模式该用在什么时候？ -->
+        <item>
+            <title>同步还是回调：Amazon Scraper API 的异步模式该用在什么时候？</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-sync-vs-async.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-sync-vs-async.html</guid>
+            <pubDate>Thu, 03 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>同步在 HTTP 响应里直接返回解析结果；回调先返回任务 ID，稍后把结果 POST 到你的端点。按作业能等多久，并核对 JSON-only、计费和 webhook 要求来选。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+<item>
             <title>Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser</title>
             <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html</link>
             <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html</guid>
