@@ -5,7 +5,7 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://blog.pangolinfo.com/assets/pangolinfo-icon.webp</url>
@@ -15,7 +15,29 @@
         <!-- Article: Amazon Scraper API Output Formats: JSON, Raw HTML, or Markdown? -->
                 <!-- Article: Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser -->
                 <!-- Article: Sync or Callback: When to Use the Amazon Scraper API's Async Mode? -->
+                <!-- Article: Which Amazon Marketplace Should You Query — and When Does ZIP Code Change the Answer? -->
         <item>
+            <title>Which Amazon Marketplace Should You Query — and When Does ZIP Code Change the Answer?</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html</guid>
+            <pubDate>Fri, 04 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Pick the Amazon site your shopper actually buys on, then set ZIP code when delivery context changes price, offer, or availability — with site values, 9204, and a small test first.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: 该查哪个 Amazon 站点，邮编什摞时候会改变答案？ -->
+        <item>
+            <title>该查哪个 Amazon 站点，邮编什摞时候会改变答案？</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-marketplace-zipcode.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-marketplace-zipcode.html</guid>
+            <pubDate>Fri, 04 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>按站点选忛都家实际购买的市场，职丫编影像影f若时提出、Offer 或库存很a变化时按邮编指定，并先把 13 个站点值、9204 和小测试说捥清。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+<item>
             <title>Sync or Callback: When to Use the Amazon Scraper API&#x27;s Async Mode?</title>
             <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html</link>
             <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html</guid>
