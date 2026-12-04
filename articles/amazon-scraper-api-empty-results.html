@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO Meta Tags -->
+<title>An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request?</title>
+<meta content="Empty Amazon API results can mean a billed 9204, a retryable 9200, a 9206 redirect, or a successful empty list — read the status code first and choose the right next step." name="description"/>
+<meta content="Amazon Scraper API empty results, 9204 ASIN not found, 9200 timeout, 9206 redirect, pointCost, retry logic" name="keywords"/>
+<meta content="Pangol Info Scrape API" name="author"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request?" property="og:title"/>
+<meta content="Empty Amazon API results can mean a billed 9204, a retryable 9200, a 9206 redirect, or a successful empty list — read the status code first and choose the right next step." property="og:description"/>
+<meta content="https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html" property="og:url"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-empty-results-en.webp" property="og:image"/>
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-empty-results-en.webp" name="twitter:image"/>
+<meta content="An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request?" name="twitter:title"/>
+<meta content="Empty Amazon API results can mean a billed 9204, a retryable 9200, a 9206 redirect, or a successful empty list — read the status code first and choose the right next step." name="twitter:description"/>
+<!-- Canonical URL -->
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html" rel="canonical"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html" hreflang="en" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html" hreflang="x-default" rel="alternate"/>
+<!-- Schema.org Article Markup -->
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request?",
+  "description": "Empty Amazon API results can mean a billed 9204, a retryable 9200, a 9206 redirect, or a successful empty list — read the status code first and choose the right next step.",
+  "author": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.pangolinfo.com/assets/pangolinfo-icon.webp"
+    }
+  },
+  "image": [
+    "https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-empty-results-en.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html"
+  },
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05"
+}
+    </script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pangolin: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49'
+                        },
+                        accent: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #030712;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .liquid-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            border-radius: 50%;
+            animation: blob 10s infinite alternate;
+        }
+
+        @keyframes blob {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Article Styles */
+        article {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        article h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            color: #38bdf8;
+            scroll-margin-top: 100px;
+        }
+
+        article h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            color: #a855f7;
+            scroll-margin-top: 100px;
+        }
+
+        article p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        article ul,
+        article ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        article li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        article code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #ffa726;
+        }
+
+        article pre {
+            background: #1e293b !important;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            scrollbar-color: #475569 #1e293b;
+            scrollbar-width: thin;
+        }
+
+        article pre::-webkit-scrollbar { height: 10px; }
+        article pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb { background: #475569; border: 2px solid #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        article pre::-webkit-scrollbar-corner { background: #1e293b; }
+
+        article pre code {
+            background: none;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        /* Table of Contents Styles */
+        .toc-link {
+            display: block;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .toc-link:hover {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .toc-link.active {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            font-weight: 600;
+        }
+
+        .toc-link-sub {
+            padding-left: 24px;
+            font-size: 13px;
+        }
+
+        /* Sticky Sidebar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Code Copy Button */
+        .code-block-wrapper {
+            position: relative;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .code-block-wrapper:hover .copy-code-btn {
+            opacity: 1;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .copy-code-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #10b981;
+        }
+
+        .copy-code-btn i {
+            font-size: 14px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .topic-cluster-nav h2 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.3; color: #38bdf8; }
+        .topic-cluster-nav p { margin-bottom: 0.5rem; }
+        .topic-cluster-nav li { margin-bottom: 0; }
+        .topic-cluster-nav a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+</style>
+<link rel="icon" href="/assets/pangolinfo-icon-32.webp" type="image/webp" sizes="32x32">
+<link rel="icon" href="/Pangolin.ico" type="image/x-icon">
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-white">
+<div class="liquid-wrapper">
+<div class="blob bg-accent-purple w-96 h-96 top-0 left-0 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-cyan w-96 h-96 top-0 right-0 translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-pink w-96 h-96 bottom-0 left-20 translate-y-1/2 mix-blend-multiply"></div>
+<div class="blob bg-pangolin-500 w-80 h-80 bottom-20 right-20 mix-blend-multiply"></div>
+</div>
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+<div class="glass-card rounded-full mt-4 mx-auto w-full min-w-0 max-w-[min(72rem,100vw)] px-6 py-3 flex justify-between items-center">
+<a class="flex items-center gap-3 min-w-0 md:shrink-0" href="/index.html">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full min-w-0" width="182" height="36" decoding="async" />
+</a>
+<div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+<a class="nav-link hover:text-white transition" href="/index.html#home">Home</a>
+<a class="nav-link hover:text-white transition" href="/index.html#solutions">Solutions</a>
+<a class="nav-link hover:text-white transition" href="/index.html#use-cases">Use Cases</a>
+<a class="nav-link hover:text-white transition" href="/blog.html">Blog</a>
+<a class="nav-link hover:text-white transition" href="https://docs.pangolinfo.com/en-index">Docs</a>
+<a class="nav-link hover:text-white transition" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Language Switcher -->
+<div class="language-switcher">
+<a class="language-btn" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html">
+<span>🇨🇳</span>
+<span>中文</span>
+</a>
+</div>
+<!-- Get API Key Button -->
+<a class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-semibold transition hover:shadow-lg hover:shadow-accent-cyan/20" href="https://tool.pangolinfo.com/">
+                    Get API Key
+                </a>
+</div>
+</div>
+</nav>
+<!-- Article Header -->
+<section class="relative pt-40 pb-12 px-6"><div class="max-w-7xl mx-auto text-center">
+<div class="inline-block mb-4 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-accent-cyan tracking-wider uppercase">Amazon API · Integration Guide</div>
+<h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request?</h1>
+<p class="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">Empty Amazon API results can mean a billed 9204, a retryable 9200, a 9206 redirect, or a successful empty list — read the status code first and choose the right next step.</p>
+<div class="flex items-center justify-center gap-6 text-sm text-gray-400"><time datetime="2026-12-05">December 5, 2026</time><span><i class="far fa-clock mr-2"></i>8 min read</span><span><i class="far fa-user mr-2"></i>Pangol Info Team</span></div>
+</div></section>
+<!-- Article Content with Sidebar -->
+<section class="relative px-6 pb-20"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2"><article class="glass-card rounded-3xl p-8 md:p-12">
+<figure class="mb-8"><img alt="Diagram showing empty-result branches: 9204 billed answer, 9200 retry later, 9206 redirect, and successful empty list." class="w-full rounded-2xl border border-white/10" loading="eager" src="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-empty-results-en.webp" width="2100" height="900" fetchpriority="high" decoding="async" srcset="/assets/article-covers/amazon-scraper-api-empty-results-en-1024.webp 1024w, /assets/article-covers/amazon-scraper-api-empty-results-en.webp 2100w" sizes="(max-width: 640px) calc(100vw - 112px), (max-width: 1024px) calc(100vw - 96px), 928px"/><figcaption class="text-sm text-gray-400 mt-3 text-center">Empty result? Read the status code first.</figcaption></figure>
+<p class="text-xl text-gray-300 font-medium mb-8">An empty response looks the same in your logs whether nothing matched, the ASIN lives on another marketplace, or the fetch timed out. Treating every empty as a retry burns credits and hides the decision you actually need to make.</p>
+<h2 id="section-1">Start with the status code, not with the length of the list</h2><p>A successful fetch and a failed fetch are different outcomes. The <a href="https://docs.pangolinfo.com/en-api-reference/statusCode" rel="noopener" target="_blank">status-code reference</a> lists <code>0</code> as successful, <code>9200</code> as a timed-out task that says to retry later, and <code>10000</code> / <code>10001</code> as a failed task. Before you look at <code>data.json</code> or <code>data.results</code>, separate three layers: did the HTTP request return, did the API report success with <code>code</code> <code>0</code>, and does each returned row satisfy the fields your workflow needs? The guide <a href="https://blog.pangolinfo.com/articles/a-json-response-is-not-yet-a-product-record.html" rel="noopener" target="_blank">A JSON Response Is Not Yet a Product Record</a> shows why those questions must stay separate, and <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html" rel="noopener" target="_blank">output formats</a> explains why JSON is the expected default when you need named fields.</p><p>Only <code>code</code> <code>0</code> means the fetch itself succeeded. An empty <code>data.json</code> under a different <code>code</code> is not a successful empty list. Record the <code>code</code>, <code>message</code>, <code>parserName</code>, <code>site</code>, and <code>taskId</code> with every observation, so the runbook can branch on the code instead of guessing from list length. The companion on <a href="https://blog.pangolinfo.com/articles/api-observation-timestamps-and-data-freshness.html" rel="noopener" target="_blank">observation timestamps and data freshness</a> explains why context and time must travel with the result.</p><h2 id="section-2">Case 1: Confirmed not found on this marketplace (9204) — billed, do not retry the same call</h2><p>For synchronous Product Detail (<code>parserName=amzProductDetail</code>), the <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/product-detail" rel="noopener" target="_blank">product-detail reference</a> defines the explicit case: when the ASIN is confirmed absent on the requested marketplace, the API returns <code>9204</code> with <code>ASIN not found on this marketplace: B08HSS37H7</code>, including the requested ASIN. That answer is billed at the normal format rate — usually 1 credit for JSON, as recorded in <code>pointCost</code> — and the response carries <code>data.json</code> as an empty array.</p><p>The guidance is direct: do not automatically retry the same marketplace and ASIN. Check the marketplace and identifier, because the ASIN may still exist on another marketplace. Network failures or no-content cases remain <code>9200</code> without a charge. A 9204 is therefore a valid answer about one site, not a global absence. The <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html" rel="noopener" target="_blank">marketplace and ZIP guide</a> shows how to re-check the same ASIN on the marketplace your shopper actually uses, and <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" rel="noopener" target="_blank">site choice</a> reminds you to confirm the requested object first, so a wrong-site empty does not look like missing research.</p><h2 id="section-3">Case 2: Timeout or no content (9200) — retry later, no charge for that failure</h2><p><code>9200</code> means the task timed out and the documentation says to retry later. The product-detail reference is explicit that network failures or no-content fetches remain <code>9200</code> without a charge. That makes 9200 the opposite billing case from 9204: 9204 is a billed, valid answer; 9200 is an unbilled failure that deserves a later retry.</p><p>One practical boundary matters. An empty offers page, a 404 alone, or inconclusive evidence does not by itself prove the ASIN is missing. The docs keep unconfirmed cases at <code>9200</code> instead of upgrading them to 9204 by guesswork. Your runbook should do the same: keep the observation as unknown, schedule a retry with bounded backoff, and only mark the ASIN absent on that marketplace when the endpoint itself confirms it.</p><p>If you run the same check asynchronously, remember the reservation rule. The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/overview" rel="noopener" target="_blank">Amazon API overview</a> says async credits are reserved at acceptance and settled on completion; no-content failures release the reservation, while callback delivery failures after successful parsing do not refund the completed fetch. <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html" rel="noopener" target="_blank">Sync versus callback</a> covers how to choose the transport and what your endpoint must acknowledge.</p><h2 id="section-4">Case 3: Product redirect (9206) — billed, and the destination needs its own query</h2><p>A redirect is neither a not-found nor a timeout. The Follow Seller reference documents <code>9206</code> as a confirmed product redirect that is billed as a normal request (usually 1 credit, see <code>pointCost</code>). The <code>message</code> names the destination, for example <code>Redirected to ASIN B0DSHTVHNZ</code>, while <code>data.json</code> retains the empty result for the original request. The destination product is not queried automatically.</p><p>Do not automatically retry the original ASIN and do not silently substitute the destination. Confirm the destination ASIN first, then query it separately if the workflow needs it; that request is billed separately. Fetch failures, mismatched delivery destinations, and unconfirmed redirects stay at <code>9200</code> without a charge. The same pattern — evidence first, then a separately priced query — is what the <a href="https://blog.pangolinfo.com/articles/amazon-keyword-search-asin-shortlist.html" rel="noopener" target="_blank">keyword-to-shortlist workflow</a> uses when candidate ASINs are validated with Product Detail.</p><h2 id="section-5">Case 4: A successful empty list is different from a failed fetch</h2><p>With <code>code</code> <code>0</code>, an empty working list can still be a legitimate answer. For Keyword Search, the reference defines the paging rule: in the synchronous response, look for a non-empty link at <code>data.json[].data.nextPage</code>; when it is absent, there is no next page to request. That makes “first page succeeded, no further pages” different from “request failed.” For list parsers like Category Products, Best Sellers, and New Releases, keep the parser name with the observation, because the meaning of an empty list depends on which list you asked for. <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" rel="noopener" target="_blank">Parser choice</a> maps each parser to the object it returns, and <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-credit-planning.html" rel="noopener" target="_blank">credit planning</a> shows how each scheduled request — not each returned row — sets monthly usage.</p><p>The implementation rule is small: validate the envelope first, then validate rows independently, and keep usable rows with rejected-row reasons. That is the same adapter discipline described in <a href="https://blog.pangolinfo.com/articles/a-json-response-is-not-yet-a-product-record.html" rel="noopener" target="_blank">A JSON Response Is Not Yet a Product Record</a>. An empty-but-successful page should be stored with its context, not turned into a retry loop.</p><h2 id="section-6">Case 5: Account and parameter errors fix the request, not the ASIN</h2><p>The status-code table also separates request errors from result errors. <code>1002</code> is a parameter-validation failure, <code>1004</code> is an invalid or expired token, <code>2001</code> is insufficient credits, <code>2005</code> is no active plan, and <code>9101</code> / <code>9102</code> cover a temporarily unavailable source or exhausted service quota. None of these is fixed by retrying the same payload. Fix the parameter, the token, or the account state first, then decide whether the data question still needs an answer.</p><p>One billing caution applies to every case: <code>pointCost</code> reports the final charge when the endpoint returns it, and the overview tells you to treat it as the record of what was charged. Where <code>pointCost</code> is absent, do not treat the call as free. Keep the <code>code</code> and <code>pointCost</code> together so a later reconciliation can match charges to outcomes.</p><h2 id="section-7">A small decision table for your runbook</h2><p>Use this as a starting point, then confirm each endpoint against its own reference before wiring retries.</p><pre><code class="language-javascript">code 0 with empty working list -&gt; store the observation with context; check nextPage for lists
+9204 ASIN not found on marketplace -&gt; billed (pointCost); do not retry same site/ASIN; check site
+9206 confirmed redirect -&gt; billed (pointCost); confirm destination, then query separately
+9200 timeout / no content -&gt; retry later; these failures are documented as no charge
+1002 / 1004 / 2001 / 2005 -&gt; fix parameters, token, or account before retrying</code></pre><h2 id="section-8">Test the branches with the free allowance before you automate</h2><p>Do not discover the billing difference in production. The <a href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a> product page documents 60 free credits per month for real requests, with structured JSON at 1 credit per page and Raw HTML or Markdown at 0.75 credit per page for the main parser set; check the live pricing page for current plan terms, because other operations have their own rates. Run one known-good ASIN, one ASIN that is absent on a site you serve, and one timeout-prone list check, and confirm that your handler stores <code>code</code>, <code>message</code>, and <code>pointCost</code> for each branch.</p><p>A correct empty is a useful answer. A retried failure is a cost. The difference is the status code — read it first.</p>
+</article>
+<div class="glass-card rounded-3xl p-8 mt-8"><h2 class="text-2xl font-bold mb-3 text-white">Explore the Amazon Scraper API</h2><p class="text-gray-300 mb-4">Review the current product details and official request documentation.</p><a class="text-accent-cyan hover:underline" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a></div>
+</div>
+<aside class="lg:col-span-1"><div class="sidebar-sticky space-y-6"><div class="glass-card rounded-2xl p-6"><h2 class="text-lg font-bold mb-4 text-white">In this article</h2><nav aria-label="Table of contents" class="space-y-1"><a class="toc-link" href="#section-1">Start with the status code, not with the length of the list</a><a class="toc-link" href="#section-2">Case 1: Confirmed not found on this marketplace (9204) — billed, do not retry the same call</a><a class="toc-link" href="#section-3">Case 2: Timeout or no content (9200) — retry later, no charge for that failure</a><a class="toc-link" href="#section-4">Case 3: Product redirect (9206) — billed, and the destination needs its own query</a><a class="toc-link" href="#section-5">Case 4: A successful empty list is different from a failed fetch</a><a class="toc-link" href="#section-6">Case 5: Account and parameter errors fix the request, not the ASIN</a><a class="toc-link" href="#section-7">A small decision table for your runbook</a><a class="toc-link" href="#section-8">Test the branches with the free allowance before you automate</a></nav></div>
+<a class="glass-card rounded-2xl p-6 block product-card group" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-code text-white text-2xl"></i></div><h3 class="text-lg font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Amazon Scraper API</h3><p class="text-gray-400 text-sm">Review the current product details and official request documentation.</p></a></div></aside>
+</div></div></section>
+<!-- Footer -->
+<footer class="border-t border-white/10 bg-black/20 backdrop-blur-lg pt-16 pb-10 px-6 relative z-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full" width="203" height="40" loading="lazy" decoding="async" />
+</img></div>
+<div class="text-gray-300 mb-4">Professional Amazon scraping API and e-commerce data extraction
+                    solutions for businesses worldwide.</div>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Products</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amazon-scraper-api/" target="_blank">Amazon Scraping API</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amz-data-tracker/" target="_blank">AMZ Data
+                            Tracker</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Resources</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-index">API Documentation</a>
+</li>
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-api-reference/authApi/auth?playground=open">API Playground</a></li>
+<li><a class="hover:text-white" href="../index.html#articles">Blog Articles</a></li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Company</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/" target="_blank">Official Website</a></li>
+<li><a class="hover:text-white" href="https://tool.pangolinfo.com/">Console</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pangolin-scrapeapi-empower-your-ai-with-the-amazon-data-scraping-api/" target="_blank">Amazon Solutions</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-gray-500 text-sm">© 2025 Pangol Info Scrape API. All rights reserved.</div>
+<div class="text-gray-600 text-sm">Amazon Scraping API &amp; E-commerce Data Intelligence</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script>
+        // Table of Contents Active State
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const tocLink = document.querySelector(`.toc-link[href="#${id}"]`);
+
+                if (entry.intersectionRatio > 0) {
+                    document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
+                    if (tocLink) tocLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-100px 0px -66%' });
+
+        // Observe all headings
+        document.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+            observer.observe(heading);
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add copy buttons to all code blocks
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeBlocks = document.querySelectorAll('pre');
+
+            codeBlocks.forEach((pre, index) => {
+                // Wrap pre in a div for positioning
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-block-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                // Create copy button
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-code-btn';
+                copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                copyButton.setAttribute('data-code-index', index);
+
+                // Add click handler
+                copyButton.addEventListener('click', async function () {
+                    const code = pre.querySelector('code');
+                    const text = code.textContent;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+
+                        // Update button state
+                        copyButton.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
+                        copyButton.classList.add('copied');
+
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                            copyButton.classList.remove('copied');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        copyButton.innerHTML = '<i class="fas fa-times"></i><span>Failed</span>';
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                        }, 2000);
+                    }
+                });
+
+                wrapper.appendChild(copyButton);
+            });
+        });
+    </script>
+</body>
+</html>

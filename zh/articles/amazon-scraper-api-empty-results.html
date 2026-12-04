@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO Meta Tags -->
+<title>Amazon API 返回空结果：是没找到、站点不对，还是请求失败？</title>
+<meta content="Amazon API 空结果可能是已计费的 9204、可重试的 9200、9206 重定向，或成功的空列表——先读状态码再选下一步。" name="description"/>
+<meta content="Amazon Scraper API 空结果、9204 ASIN 不存在、9200 超时、9206 重定向、pointCost、重试逻辑" name="keywords"/>
+<meta content="Pangol Info Scrape API" name="author"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="Amazon API 返回空结果：是没找到、站点不对，还是请求失败？" property="og:title"/>
+<meta content="Amazon API 空结果可能是已计费的 9204、可重试的 9200、9206 重定向，或成功的空列表——先读状态码再选下一步。" property="og:description"/>
+<meta content="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html" property="og:url"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-empty-results-zh.webp" property="og:image"/>
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-empty-results-zh.webp" name="twitter:image"/>
+<meta content="Amazon API 返回空结果：是没找到、站点不对，还是请求失败？" name="twitter:title"/>
+<meta content="Amazon API 空结果可能是已计费的 9204、可重试的 9200、9206 重定向，或成功的空列表——先读状态码再选下一步。" name="twitter:description"/>
+<!-- Canonical URL -->
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html" rel="canonical"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html" hreflang="en" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html" hreflang="x-default" rel="alternate"/>
+<!-- Schema.org Article Markup -->
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Amazon API 返回空结果：是没找到、站点不对，还是请求失败？",
+  "description": "Amazon API 空结果可能是已计费的 9204、可重试的 9200、9206 重定向，或成功的空列表——先读状态码再选下一步。",
+  "author": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.pangolinfo.com/assets/pangolinfo-icon.webp"
+    }
+  },
+  "image": [
+    "https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-empty-results-zh.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html"
+  },
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05"
+}
+    </script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pangolin: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49'
+                        },
+                        accent: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #030712;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .liquid-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            border-radius: 50%;
+            animation: blob 10s infinite alternate;
+        }
+
+        @keyframes blob {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Article Styles */
+        article {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        article h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            color: #38bdf8;
+            scroll-margin-top: 100px;
+        }
+
+        article h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            color: #a855f7;
+            scroll-margin-top: 100px;
+        }
+
+        article p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        article ul,
+        article ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        article li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        article code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #ffa726;
+        }
+
+        article pre {
+            background: #1e293b !important;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            scrollbar-color: #475569 #1e293b;
+            scrollbar-width: thin;
+        }
+
+        article pre::-webkit-scrollbar { height: 10px; }
+        article pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb { background: #475569; border: 2px solid #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        article pre::-webkit-scrollbar-corner { background: #1e293b; }
+
+        article pre code {
+            background: none;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        /* Table of Contents Styles */
+        .toc-link {
+            display: block;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .toc-link:hover {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .toc-link.active {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            font-weight: 600;
+        }
+
+        .toc-link-sub {
+            padding-left: 24px;
+            font-size: 13px;
+        }
+
+        /* Sticky Sidebar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Code Copy Button */
+        .code-block-wrapper {
+            position: relative;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .code-block-wrapper:hover .copy-code-btn {
+            opacity: 1;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .copy-code-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #10b981;
+        }
+
+        .copy-code-btn i {
+            font-size: 14px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .topic-cluster-nav h2 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.3; color: #38bdf8; }
+        .topic-cluster-nav p { margin-bottom: 0.5rem; }
+        .topic-cluster-nav li { margin-bottom: 0; }
+        .topic-cluster-nav a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+</style>
+<link rel="icon" href="/assets/pangolinfo-icon-32.webp" type="image/webp" sizes="32x32">
+<link rel="icon" href="/Pangolin.ico" type="image/x-icon">
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-white">
+<div class="liquid-wrapper">
+<div class="blob bg-accent-purple w-96 h-96 top-0 left-0 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-cyan w-96 h-96 top-0 right-0 translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-pink w-96 h-96 bottom-0 left-20 translate-y-1/2 mix-blend-multiply"></div>
+<div class="blob bg-pangolin-500 w-80 h-80 bottom-20 right-20 mix-blend-multiply"></div>
+</div>
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+<div class="glass-card rounded-full mt-4 mx-auto w-full min-w-0 max-w-[min(72rem,100vw)] px-6 py-3 flex justify-between items-center">
+<a class="flex items-center gap-3 min-w-0 md:shrink-0" href="/index.html">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full min-w-0" width="182" height="36" decoding="async" />
+</a>
+<div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+<a class="nav-link hover:text-white transition" href="/index.html#home">Home</a>
+<a class="nav-link hover:text-white transition" href="/index.html#solutions">Solutions</a>
+<a class="nav-link hover:text-white transition" href="/index.html#use-cases">Use Cases</a>
+<a class="nav-link hover:text-white transition" href="/blog.html">Blog</a>
+<a class="nav-link hover:text-white transition" href="https://docs.pangolinfo.com/en-index">Docs</a>
+<a class="nav-link hover:text-white transition" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Language Switcher -->
+<div class="language-switcher">
+<a class="language-btn" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html">
+<span>🇺🇸</span>
+<span>English</span>
+</a>
+</div>
+<!-- Get API Key Button -->
+<a class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-semibold transition hover:shadow-lg hover:shadow-accent-cyan/20" href="https://tool.pangolinfo.com/">
+                    Get API Key
+                </a>
+</div>
+</div>
+</nav>
+<!-- Article Header -->
+<section class="relative pt-40 pb-12 px-6"><div class="max-w-7xl mx-auto text-center">
+<div class="inline-block mb-4 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-accent-cyan tracking-wider uppercase">Amazon API · 集成指南</div>
+<h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">Amazon API 返回空结果：是没找到、站点不对，还是请求失败？</h1>
+<p class="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">Amazon API 空结果可能是已计费的 9204、可重试的 9200、9206 重定向，或成功的空列表——先读状态码再选下一步。</p>
+<div class="flex items-center justify-center gap-6 text-sm text-gray-400"><time datetime="2026-12-05">2026年12月5日</time><span><i class="far fa-clock mr-2"></i>8 分钟阅读</span><span><i class="far fa-user mr-2"></i>Pangol Info Team</span></div>
+</div></section>
+<!-- Article Content with Sidebar -->
+<section class="relative px-6 pb-20"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2"><article class="glass-card rounded-3xl p-8 md:p-12">
+<figure class="mb-8"><img alt="示意图：空结果的分支——9204 已计费的答复、9200 稍后重试、9206 重定向、成功的空列表。" class="w-full rounded-2xl border border-white/10" loading="eager" src="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-empty-results-zh.webp" width="2100" height="900" fetchpriority="high" decoding="async" srcset="/assets/article-covers/amazon-scraper-api-empty-results-zh-1024.webp 1024w, /assets/article-covers/amazon-scraper-api-empty-results-zh.webp 2100w" sizes="(max-width: 640px) calc(100vw - 112px), (max-width: 1024px) calc(100vw - 96px), 928px"/><figcaption class="text-sm text-gray-400 mt-3 text-center">空结果？先读状态码。</figcaption></figure>
+<p class="text-xl text-gray-300 font-medium mb-8">空结果在日志里看起来都一样：匹配不到、ASIN 在另一个站点、还是抓取超时。把所有空都当成重试，既烧积点，又掩盖真正要做的决定。</p>
+<h2 id="section-1">先看状态码，不要先看列表长度</h2><p>请求成功和抓取失败是两种不同结果。<a href="https://docs.pangolinfo.com/cn-api-reference/statusCode" rel="noopener" target="_blank">状态与错误码</a> 把 <code>0</code> 定义为成功，<code>9200</code> 定义为任务超时请稍后重试，<code>10000</code> / <code>10001</code> 定义为任务失败。看 <code>data.json</code> 或 <code>data.results</code> 之前，先分开三层：HTTP 请求是否返回、API 是否以 <code>code</code> <code>0</code> 报告成功、每行数据是否满足工作流需要的字段。<a href="https://blog.pangolinfo.com/zh/articles/a-json-response-is-not-yet-a-product-record.html" rel="noopener" target="_blank">JSON 响应还不是商品记录</a> 会讲为什么这三个问题必须分开；需要具名字段时，<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-output-formats.html" rel="noopener" target="_blank">返回格式怎么选</a> 解释了为什么 JSON 是预期默认。</p><p>只有 <code>code</code> <code>0</code> 才表示抓取本身成功。其他 <code>code</code> 下的空 <code>data.json</code> 不是成功的空列表。每次观察都把 <code>code</code>、<code>message</code>、<code>parserName</code>、<code>site</code> 和 <code>taskId</code> 留下来，运行手册就能按码分支，而不是猜列表长度。<a href="https://blog.pangolinfo.com/zh/articles/api-observation-timestamps-and-data-freshness.html" rel="noopener" target="_blank">API 观察时间与数据新鲜度</a> 会讲为什么上下文和时间必须和结果一起保存。</p><h2 id="section-2">情形 1：确认在当前站点不存在（9204）——已计费，不重试同样的调用</h2><p>同步商品详情（<code>parserName=amzProductDetail</code>）有明确定义。<a href="https://docs.pangolinfo.com/cn-api-reference/amazonApi/product-detail" rel="noopener" target="_blank">商品详情文档</a> 说明：当 API 明确确认该 ASIN 在所请求站点不存在时，返回 <code>9204</code>，消息为 <code>ASIN not found on this marketplace: B08HSS37H7</code>，包含请求的 ASIN。按当前格式正常计费，通常 JSON 为 1 积点，以 <code>pointCost</code> 为准，响应里 <code>data.json</code> 为空数组。</p><p>文档指引很明确：不要自动重试同一站点同一 ASIN，先核对站点和编号，因为该 ASIN 可能在其他站点有效。网络失败或未获取内容仍按 <code>9200</code> 不扣费。9204 是关于一个站点的有效答案，不是全局不存在。<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-marketplace-zipcode.html" rel="noopener" target="_blank">站点与邮编</a> 会讲怎样在买家实际使用的站点里重查同一个 ASIN；<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html" rel="noopener" target="_blank">解析器选型</a> 则提醒先定对对象，别把错站点导致的空，看成研究没有做。</p><h2 id="section-3">情形 2：超时或未获取内容（9200）——稍后重试，不扣这次失败的费用</h2><p><code>9200</code> 表示任务超时，文档写的是请稍后重试。商品详情文档明确把网络失败或未获取内容归为 <code>9200</code> 不扣费。所以 9200 和 9204 是相反的计费情形：9204 是已计费的有效答案，9200 是未计费的失败，更适合安排重试。</p><p>有一个实际边界要记住。跟卖页为空、单独返回 404、或证据不足，都不能单独证明 ASIN 不存在。文档把无法确认的情形留在 <code>9200</code>，不猜成 9204。手册也应这样做：先记为未知，带退避地安排重试，只有端点本身确认后，才标记该 ASIN 在这个站点不存在。</p><p>如果你把同样检查放进异步，记住预留规则。<a href="https://docs.pangolinfo.com/cn-api-reference/amazonApi/overview" rel="noopener" target="_blank">Amazon 接口概览</a> 说明异步受理时冻结积点、终态结算。未获取内容会释放预留；解析完成后的回调投递失败不退已完成请求的费用。<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-sync-vs-async.html" rel="noopener" target="_blank">同步还是回调</a> 会讲怎么选传输方式，以及端点要确认什么。</p><h2 id="section-4">情形 3：商品重定向（9206）——已计费，目标商品要另查</h2><p>重定向既不是没找到，也不是超时。跟卖接口文档把 <code>9206</code> 定义为已确认的商品重定向，按正常请求计费，通常 1 积点，以 <code>pointCost</code> 为准。<code>message</code> 会给出目标，比如 <code>Redirected to ASIN B0DSHTVHNZ</code>，而 <code>data.json</code> 保留原请求的空结果，目标商品不会被自动改查。</p><p>不要自动重试原 ASIN，也不要悄悄替换成目标商品。先确认目标 ASIN，工作流确实需要时再单独请求，另行计费。抓取失败、配送目的地不符、重定向证据不足，仍按 <code>9200</code> 不扣费。同样的“先有证据，再花单独一笔查询”的顺序，<a href="https://blog.pangolinfo.com/zh/articles/amazon-keyword-search-asin-shortlist.html" rel="noopener" target="_blank">从关键词到 ASIN 短名单</a> 在候选 ASIN 用商品详情核验时也在用。</p><h2 id="section-5">情形 4：成功返回的空列表，和失败的抓取不是一回事</h2><p><code>code</code> <code>0</code> 时，工作列表为空仍可能是正当答案。关键词搜索文档定义了分页规则：同步响应里看 <code>data.json[].data.nextPage</code> 是否为非空链接。没有这个链接，就没有下一页可以请求。于是“第一页成功、没有更多页”和“请求失败”是两回事。类目商品、热卖榜、新品榜这类列表解析器，也要把解析器名和观察一起保存，因为空列表的含义取决于你问的是哪个列表。<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html" rel="noopener" target="_blank">解析器选型</a> 把每个解析器对应到它返回的对象；<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-credit-planning.html" rel="noopener" target="_blank">积点规划</a> 会讲月度用量按计划请求数算，而不是按返回行数算。</p><p>实现上就一条：先校验信封，再逐行校验，保留可用记录并记下被拒绝的原因。这和 <a href="https://blog.pangolinfo.com/zh/articles/a-json-response-is-not-yet-a-product-record.html" rel="noopener" target="_blank">JSON 响应还不是商品记录</a> 里的适配器纪律一样。成功但为空的页面应连同上下文存下来，不要变成重试循环。</p><h2 id="section-6">情形 5：账户和参数错误，修的是请求，不是 ASIN</h2><p>状态码表同样把请求错误和结果错误分开。<code>1002</code> 是参数校验失败，<code>1004</code> 是 Token 无效或已过期，<code>2001</code> 是积点余额不足，<code>2005</code> 是用户当前没有有效套餐，<code>9101</code> / <code>9102</code> 覆盖数据源暂时不可用或服务配额已用尽。这些都不是靠原样重试能修的。先修参数、Token 或账户状态，再判断数据问题还需不需要回答。</p><p>每种情形都有一条计费注意：端点返回 <code>pointCost</code> 时，它记录了最终扣费，概览要求以它为准。没有 <code>pointCost</code> 时，不要默认免费。把 <code>code</code> 和 <code>pointCost</code> 放在一起，事后对账才能把扣费对上结果。</p><h2 id="section-7">一张能直接放入运行手册的判断表</h2><p>先把这张表作为起点，接入前仍以每个端点的自有说明为准。</p><pre><code class="language-javascript">code 0 但工作列表为空 -&gt; 连同上下文保存观察；列表解析器再看 nextPage
+9204 当前站点没找到 ASIN -&gt; 已计费（pointCost）；不重试同站点同 ASIN，先核站点
+9206 已确认重定向 -&gt; 已计费（pointCost）；确认目标后单独查询
+9200 超时 / 未获取内容 -&gt; 稍后重试；这类失败按文档不扣费
+1002 / 1004 / 2001 / 2005 -&gt; 先修参数、Token 或账户再重试</code></pre><h2 id="section-8">自动化之前，先用免费额度把分支测一遍</h2><p>不要等到生产环境才发现计费差别。<a href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" rel="noopener" target="_blank">Amazon 数据采集 API</a> 产品页提供每月 60 次真实请求的免费额度，主解析器结构化 JSON 每页 1 Credit，Raw HTML 或 Markdown 每页 0.75 Credit，具体套餐条件以实时定价页为准，其他操作另有费率。拿一个已知可用的 ASIN、一个当前站点确定不存在的 ASIN、再加一个容易超时的列表检查，确认每个分支都留下了 <code>code</code>、<code>message</code> 和 <code>pointCost</code>。</p><p>答对了的空也是有用答案，重试的失败是成本。差别在状态码——先读它。</p>
+</article>
+<div class="glass-card rounded-3xl p-8 mt-8"><h2 class="text-2xl font-bold mb-3 text-white">了解 Amazon 数据采集 API</h2><p class="text-gray-300 mb-4">查看当前产品信息和官方请求文档。</p><a class="text-accent-cyan hover:underline" href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" rel="noopener" target="_blank">Amazon 数据采集 API</a></div>
+</div>
+<aside class="lg:col-span-1"><div class="sidebar-sticky space-y-6"><div class="glass-card rounded-2xl p-6"><h2 class="text-lg font-bold mb-4 text-white">本文目录</h2><nav aria-label="目录" class="space-y-1"><a class="toc-link" href="#section-1">先看状态码，不要先看列表长度</a><a class="toc-link" href="#section-2">情形 1：确认在当前站点不存在（9204）——已计费，不重试同样的调用</a><a class="toc-link" href="#section-3">情形 2：超时或未获取内容（9200）——稍后重试，不扣这次失败的费用</a><a class="toc-link" href="#section-4">情形 3：商品重定向（9206）——已计费，目标商品要另查</a><a class="toc-link" href="#section-5">情形 4：成功返回的空列表，和失败的抓取不是一回事</a><a class="toc-link" href="#section-6">情形 5：账户和参数错误，修的是请求，不是 ASIN</a><a class="toc-link" href="#section-7">一张能直接放入运行手册的判断表</a><a class="toc-link" href="#section-8">自动化之前，先用免费额度把分支测一遍</a></nav></div>
+<a class="glass-card rounded-2xl p-6 block product-card group" href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" rel="noopener" target="_blank"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-code text-white text-2xl"></i></div><h3 class="text-lg font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Amazon 数据采集 API</h3><p class="text-gray-400 text-sm">查看当前产品信息和官方请求文档。</p></a></div></aside>
+</div></div></section>
+<!-- Footer -->
+<footer class="border-t border-white/10 bg-black/20 backdrop-blur-lg pt-16 pb-10 px-6 relative z-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full" width="203" height="40" loading="lazy" decoding="async" />
+</img></div>
+<div class="text-gray-300 mb-4">Professional Amazon scraping API and e-commerce data extraction
+                    solutions for businesses worldwide.</div>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Products</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" target="_blank">Amazon Scraping API</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amz-data-tracker/" target="_blank">AMZ Data
+                            Tracker</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Resources</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-index">API Documentation</a>
+</li>
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-api-reference/authApi/auth?playground=open">API Playground</a></li>
+<li><a class="hover:text-white" href="../index.html#articles">Blog Articles</a></li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Company</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/" target="_blank">Official Website</a></li>
+<li><a class="hover:text-white" href="https://tool.pangolinfo.com/">Console</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pangolin-scrapeapi-empower-your-ai-with-the-amazon-data-scraping-api/" target="_blank">Amazon Solutions</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-gray-500 text-sm">© 2025 Pangol Info Scrape API. All rights reserved.</div>
+<div class="text-gray-600 text-sm">Amazon Scraping API &amp; E-commerce Data Intelligence</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script>
+        // Table of Contents Active State
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const tocLink = document.querySelector(`.toc-link[href="#${id}"]`);
+
+                if (entry.intersectionRatio > 0) {
+                    document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
+                    if (tocLink) tocLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-100px 0px -66%' });
+
+        // Observe all headings
+        document.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+            observer.observe(heading);
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add copy buttons to all code blocks
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeBlocks = document.querySelectorAll('pre');
+
+            codeBlocks.forEach((pre, index) => {
+                // Wrap pre in a div for positioning
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-block-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                // Create copy button
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-code-btn';
+                copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                copyButton.setAttribute('data-code-index', index);
+
+                // Add click handler
+                copyButton.addEventListener('click', async function () {
+                    const code = pre.querySelector('code');
+                    const text = code.textContent;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+
+                        // Update button state
+                        copyButton.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
+                        copyButton.classList.add('copied');
+
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                            copyButton.classList.remove('copied');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        copyButton.innerHTML = '<i class="fas fa-times"></i><span>Failed</span>';
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                        }, 2000);
+                    }
+                });
+
+                wrapper.appendChild(copyButton);
+            });
+        });
+    </script>
+</body>
+</html>
