@@ -107,5 +107,6 @@ def main():
                 if meta["path"]==rel: changed.append(url)
     changed=sorted(set(changed))
     args.changed_url_file.write_text("".join(u+"\n" for u in changed),encoding="utf-8")
-    print(json.dumps({"sitemap_count":len(urls),"changed_url_count":len(changed),"changed_urls":changed},ensure_ascii=False))
+    llm = subprocess.run([__import__("sys").executable, str(Path(__file__).resolve().parent / "update_llms.py")], check=True, capture_output=True, text=True); llm_info = json.loads(llm.stdout or "{}")
+    print(json.dumps({"sitemap_count":len(urls),"changed_url_count":len(changed),"changed_urls":changed,"llms":llm_info},ensure_ascii=False))
 if __name__=="__main__": main()

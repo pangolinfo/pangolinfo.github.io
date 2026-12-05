@@ -29,8 +29,9 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-# Sitemap location
+# Sitemap and AI-readable index locations
 Sitemap: https://blog.pangolinfo.com/sitemap.xml
+llms.txt: https://blog.pangolinfo.com/llms.txt
 
 # Crawl-delay for polite crawling
 Crawl-delay: 1

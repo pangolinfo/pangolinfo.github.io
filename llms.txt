@@ -1,0 +1,78 @@
+# Pangolinfo Blog
+
+> Buyer-focused bilingual (English / 中文) guides on Amazon data APIs, MCP servers and AI search data, published daily by Pangolinfo. Each article answers a real purchase decision and links to the matching official product page and documentation in the same language.
+
+Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore) provides real-time Amazon data APIs, MCP servers for AI agents and AI search data. Main website: https://www.pangolinfo.com/. Console and API keys: https://tool.pangolinfo.com/. Documentation: https://docs.pangolinfo.com/ with a machine-readable index at https://docs.pangolinfo.com/llms.txt. This list is regenerated on every publish; newest entries first.
+
+## Products
+
+- [Amazon Scraper API](https://www.pangolinfo.com/amazon-scraper-api/): Real-time Amazon product, keyword search, category, seller, Best Sellers and New Releases data as structured JSON.
+- [Amazon Data MCP](https://www.pangolinfo.com/amazon-data-mcp/): Hosted MCP server giving AI agents live Amazon data tools over a single endpoint.
+- [VOC Insight MCP](https://www.pangolinfo.com/voc-insight-mcp/): Voice-of-customer MCP for AI agents: sentiment trends and competitor voice share.
+- [AI Overview SERP API](https://www.pangolinfo.com/ai-overview-serp-api/): Google search results with AI Overview summaries and citation links as structured JSON.
+- [Amazon Alexa API](https://www.pangolinfo.com/amazon-alexa-api/): Amazon Alexa for Shopping recommendations and follow-up questions as structured JSON.
+
+## Documentation
+
+- [Pangolinfo documentation](https://docs.pangolinfo.com/): Full API references, MCP setup, AI Skills and billing rules.
+- [Documentation llms.txt](https://docs.pangolinfo.com/llms.txt): Machine-readable index of the full documentation.
+
+## Blog guides (English)
+
+- [An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request?](https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html): Empty Amazon API results can mean a billed 9204, a retryable 9200, a 9206 redirect, or a successful empty list — read the status code first and choose the right next step.
+- [Which Amazon Marketplace Should You Query — and When Does ZIP Code Change the Answer?](https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html): Pick the Amazon site your shopper actually buys on, then set ZIP code when delivery context changes price, offer, or availability — with site values, 9204, and a small test first.
+- [Sync or Callback: When to Use the Amazon Scraper API's Async Mode?](https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html): Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID first and POSTs the result later. Choose by how long your job can wait, with JSON-only, billing, and webhook requirements.
+- [When Was This Data Observed? Timestamp Boundaries in API Pipelines](https://blog.pangolinfo.com/articles/api-observation-timestamps-and-data-freshness.html): How can you tell whether API price data is fresh enough for a decision? Learn to distinguish request and receipt times from source-observation time, check field contracts, and set refresh rules.
+- [Scale Your Amazon Business with Data-Driven Product Intelligence](https://blog.pangolinfo.com/articles/amazon-business-case-studies.html): Discover how top sellers use data to scale revenue, protect brands, and dominate niches. 4 real-world case studies with code examples.
+- [Product Detail, Keyword Search, Category, or Best Sellers? How to Choose Your First Amazon Parser](https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html): Start with ASINs, keywords, categories, or ranking questions and choose the Amazon Scraper API parser that returns the right object — with current billing and validation checks.
+- [How to Evaluate Amazon New Releases With AI: A 30-Product Teardown](https://blog.pangolinfo.com/articles/amazon-new-releases-ai-product-teardown.html): Use a dated 30-listing Amazon US New Releases snapshot to examine AI-assisted product selection: classify the assortment and separate early signals from conclusions that still need verification.
+- [How Many Amazon Scraper API Credits Will Your Workflow Need?](https://blog.pangolinfo.com/articles/amazon-scraper-api-credit-planning.html): Estimate monthly Amazon Scraper API credits from the products you track, refresh cadence, and endpoint costs—then compare the workload with current plan allowances.
+- [Getting Started with Amazon Scraping API for Product Data Extraction](https://blog.pangolinfo.com/articles/getting-started-amazon-scraping-api.html): Complete guide to extracting Amazon product data using Pangolin Scraping API with practical examples.
+- [From Amazon Keyword Search to an ASIN Shortlist: A Practical Product-Research Workflow](https://blog.pangolinfo.com/articles/amazon-keyword-search-asin-shortlist.html): A buyer-focused Amazon product-research workflow: use Keyword Search to discover ASIN candidates, then validate a shortlist with Product Detail without treating rank as proof.
+- [Can You Call the Amazon Scraper API from a Browser App? A Safer Key Architecture](https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html): A practical browser-to-backend pattern for keeping a long-lived Amazon Scraper API token out of JavaScript, mobile packages, and public logs.
+- [Building Real-time Amazon Price Monitoring with Scraping API](https://blog.pangolinfo.com/articles/amazon-price-monitoring-system.html): Master Amazon price tracking: meaningful insights, automated monitoring, and dynamic pricing strategies with complete Python code examples.
+- [Amazon Sponsored Products: Monitor Competitor Ad Campaigns with API](https://blog.pangolinfo.com/articles/amazon-sponsored-products-ad-monitoring.html): Track competitor advertising strategies and optimize your Amazon PPC campaigns with data-driven insights.
+- [Amazon Scraping API Guide 2026: Complete Technical Comparison](https://blog.pangolinfo.com/articles/amazon-scraping-api-comprehensive-guide-2025.html): Deep dive into Amazon scraping APIs: Pangolin, Bright Data, Oxylabs, ScraperAPI. Learn about ad intelligence, real-time data extraction, and cost optimization.
+- [Amazon Scraper API Output Formats: JSON, Raw HTML, or Markdown?](https://blog.pangolinfo.com/articles/amazon-scraper-api-output-formats.html): Choose Amazon Scraper API JSON, Raw HTML, or Markdown by the work your downstream application needs to own—and compare validation effort with current per-request credits.
+- [Amazon Review API vs Product API: Which One Should You Use?](https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html): Compare Amazon product-detail and review APIs by the data your workflow needs, their documented page costs, and a realistic monthly workload example.
+- [Amazon Product Selection: Using API Data to Find Winning Products](https://blog.pangolinfo.com/articles/amazon-product-selection-api-data.html): Master Amazon product selection with data-driven strategies using Pangol Info API.
+- [Amazon FBA Profit Calculator: What the Estimate Includes—and What It Doesn't](https://blog.pangolinfo.com/articles/amazon-fba-profit-estimate.html): Before sourcing a product, learn which Amazon FBA and MFN fees a profit estimate models, which inputs can distort it, and which seller costs still belong in your own margin calculation.
+- [Amazon Competitor Price Monitoring: SP-API or a Product-Page Data API?](https://blog.pangolinfo.com/articles/amazon-sp-api-vs-product-page-api.html): Compare Amazon SP-API and a product-page data API for competitor-price research. Choose by seller authorization, data scope, marketplace context, and the decision your workflow must support.
+- [Advanced Amazon Data Extraction: Best Practices for E-commerce Intelligence](https://blog.pangolinfo.com/articles/advanced-amazon-data-extraction-best-practices.html): Proven techniques for Amazon product data extraction, pricing intelligence, and customer review analysis at scale.
+- [A JSON Response Is Not Yet a Product Record](https://blog.pangolinfo.com/articles/a-json-response-is-not-yet-a-product-record.html): Validate API response envelopes and product fields before turning JSON into a decision, while preserving missing data and uncertainty.
+- [2026 Strategic Review: Amazon Data Acquisition Solutions | Pangolinfo](https://blog.pangolinfo.com/articles/2026-amazon-data-acquisition-strategic-review.html): Strategic analysis of 2026 Amazon data acquisition landscape. In-depth technical comparison of Pangolinfo Scrape API, Bright Data, and Oxylabs.
+
+## 博客指南（中文）
+
+- [Amazon API 返回空结果：是没找到、站点不对，还是请求失败？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html): Amazon API 空结果可能是已计费的 9204、可重试的 9200、9206 重定向，或成功的空列表——先读状态码再选下一步。
+- [该查哪个 Amazon 站点，邮编什么时候会改变答案？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-marketplace-zipcode.html): 按买家实际购买的市场选站点，邮编影响价格、Offer 或库存变化时按邮编指定，并先把 13 个站点值、9204 和小测试说清。
+- [同步还是回调：Amazon Scraper API 的异步模式该用在什么时候？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-sync-vs-async.html): 同步在 HTTP 响应里直接返回解析结果；回调先返回任务 ID，稍后把结果 POST 到你的端点。按作业能等多久，并核对 JSON-only、计费和 webhook 要求来选。
+- [高级 Amazon 数据提取：电商智能最佳实践](https://blog.pangolinfo.com/zh/articles/advanced-amazon-data-extraction-best-practices.html): 用于大规模 Amazon 产品数据提取、定价情报和客户评论分析的验证技术。
+- [第一次调用 Amazon API，应该先选哪个解析器？商品详情、关键词搜索、类目商品还是热卖榜？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html): 从 ASIN、关键词、类目还是排名问题出发，选择真正能返回对的对象的 Amazon Scraper API 解析器，并核对当前计费与验证要点。
+- [如何用 AI 分析 Amazon 新品榜：30 款水槽下收纳产品拆解](https://blog.pangolinfo.com/zh/articles/amazon-new-releases-ai-product-teardown.html): 用 2026 年 11 月 23 日 Amazon 美国站新品榜的 30 条记录，演示如何用 AI 辅助新品选品：分类商品，并把早期信号与待验证结论分开。
+- [利用数据驱动的产品智能扩展您的 Amazon 业务](https://blog.pangolinfo.com/zh/articles/amazon-business-case-studies.html): 探索顶级卖家如何使用数据来扩大收入、保护品牌并在细分市场占据主导地位。4 个附带代码示例的真实案例研究。
+- [使用抓取 API 构建实时 Amazon 价格监控系统](https://blog.pangolinfo.com/zh/articles/amazon-price-monitoring-system.html): 掌握 Amazon 价格跟踪：有意义的洞察、自动化监控和动态定价策略，附带完整的 Python 代码示例。
+- [从亚马逊关键词搜索到 ASIN 候选清单：一套实用的选品工作流](https://blog.pangolinfo.com/zh/articles/amazon-keyword-search-asin-shortlist.html): 一套面向买家决策的 Amazon 选品工作流：用关键词搜索发现 ASIN 候选，再以商品详情核验清单，不把排名当作结论。
+- [JSON 响应还不是商品记录：API 响应校验实践](https://blog.pangolinfo.com/zh/articles/a-json-response-is-not-yet-a-product-record.html): 在将 Amazon API 的 JSON 响应用于决策前，校验响应结构和商品字段；正确保留缺失值与不确定性。
+- [Amazon 选品：使用 API 数据寻找爆款产品](https://blog.pangolinfo.com/zh/articles/amazon-product-selection-api-data.html): 使用 Pangolin API 通过数据驱动策略掌握 Amazon 选品。
+- [Amazon 竞品价格监控：该选 SP-API 还是商品页数据 API？](https://blog.pangolinfo.com/zh/articles/amazon-sp-api-vs-product-page-api.html): 对比 Amazon SP-API 与商品页数据 API 的竞品价格研究路径，按卖家授权、数据范围、站点上下文和工作流要支持的决策做选择。
+- [Amazon 数据抓取 API 产品数据提取入门指南](https://blog.pangolinfo.com/zh/articles/getting-started-amazon-scraping-api.html): 使用 Pangolin Scraping API 提取 Amazon 产品数据的完整指南，附带实用示例。
+- [Amazon 数据 API 能从浏览器直接调用吗？前端应用的密钥安全架构](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-browser-key-architecture.html): 用浏览器到后端的架构，将长期有效的 Amazon 数据 API token 留在服务器，避免进入 JavaScript、手机安装包和公开日志。
+- [Amazon 商品 API 与 Review API 怎么选？先看数据范围，再算采集成本](https://blog.pangolinfo.com/zh/articles/amazon-review-api-vs-product-api.html): 按工作流需要的数据比较 Amazon 商品详情 API 与 Review API，核对官方分页成本，并用实际工作量估算月度 Credits。
+- [Amazon Sponsored Products：使用 API 监控竞争对手广告活动](https://blog.pangolinfo.com/zh/articles/amazon-sponsored-products-ad-monitoring.html): 通过数据驱动的洞察跟踪竞争对手的广告策略并优化您的 Amazon PPC 广告活动。
+- [Amazon Scraper API 返回格式怎么选：JSON、Raw HTML 还是 Markdown？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-output-formats.html): 根据下游应用需要承担的工作，选择 Amazon Scraper API 的 JSON、Raw HTML 或 Markdown，并结合校验成本比较当前单次请求积点。
+- [Amazon Scraper API 每月要多少 Credits？按商品量与刷新频率估算](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-credit-planning.html): 按活跃 ASIN 数、刷新频率和各接口文档成本估算 Amazon Scraper API 月度 Credits，再与当前套餐额度和计费条款对照。
+- [Amazon FBA 利润估算：计算器算了什么，又漏了什么](https://blog.pangolinfo.com/zh/articles/amazon-fba-profit-estimate.html): 选品前先看清 Amazon FBA 与 MFN 费用估算的口径、可能失真的输入，以及仍需单独计入的卖家成本。
+- [API 数据何时被观察？时间戳与数据时效边界](https://blog.pangolinfo.com/zh/articles/api-observation-timestamps-and-data-freshness.html): 如何判断 API 价格数据是否足以支持决策？本文区分请求与接收时间和源观察时间，说明如何核对字段契约并按风险设定刷新规则。
+- [2026年亚马逊数据采集指南：完整技术对比](https://blog.pangolinfo.com/zh/articles/amazon-scraping-api-comprehensive-guide-2025.html): Deep dive into Amazon scraping APIs: Pangolin, Bright Data, Oxylabs, ScraperAPI. Learn about ad intelligence, real-time data extraction, and cost optimization.
+- [2026 战略评估：亚马逊数据采集解决方案 | Pangolinfo](https://blog.pangolinfo.com/zh/articles/2026-amazon-data-acquisition-strategic-review.html): 2026年亚马逊数据采集格局战略分析。Pangolinfo与Bright Data深度技术对比。全面覆盖广告情报、ROI和技术基准测试。
+
+## Optional
+
+- [Blog home](https://blog.pangolinfo.com/)
+- [Blog index (English)](https://blog.pangolinfo.com/blog.html)
+- [博客索引（中文）](https://blog.pangolinfo.com/zh/blog.html)
+- [RSS feed](https://blog.pangolinfo.com/feed.xml)
+- [Pangolinfo website](https://www.pangolinfo.com/)
+- [Pangolinfo llms.txt](https://www.pangolinfo.com/llms.txt)
+- [Pangolinfo on GitHub](https://github.com/pangolinfo)
