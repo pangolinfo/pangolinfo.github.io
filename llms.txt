@@ -19,6 +19,7 @@ Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore) provides real-time Amazon d
 
 ## Blog guides (English)
 
+- [How Fast Will It Arrive? Free, Paid, and Fastest Delivery With the Amazon Delivery Time API](https://blog.pangolinfo.com/articles/amazon-scraper-api-delivery-time.html): amzDeliveryTime returns standard, free-shipping, paid-shipping and fastest delivery by marketplace and ZIP code — plus leadTime and frequentlyReturnedItem signals that change the promise, at 2 credits per request.
 - [An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request?](https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html): Empty Amazon API results can mean a billed 9204, a retryable 9200, a 9206 redirect, or a successful empty list — read the status code first and choose the right next step.
 - [Which Amazon Marketplace Should You Query — and When Does ZIP Code Change the Answer?](https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html): Pick the Amazon site your shopper actually buys on, then set ZIP code when delivery context changes price, offer, or availability — with site values, 9204, and a small test first.
 - [Sync or Callback: When to Use the Amazon Scraper API's Async Mode?](https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html): Synchronous mode returns the parsed result in the HTTP response; callback mode returns a task ID first and POSTs the result later. Choose by how long your job can wait, with JSON-only, billing, and webhook requirements.
@@ -41,11 +42,11 @@ Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore) provides real-time Amazon d
 - [Advanced Amazon Data Extraction: Best Practices for E-commerce Intelligence](https://blog.pangolinfo.com/articles/advanced-amazon-data-extraction-best-practices.html): Proven techniques for Amazon product data extraction, pricing intelligence, and customer review analysis at scale.
 - [A JSON Response Is Not Yet a Product Record](https://blog.pangolinfo.com/articles/a-json-response-is-not-yet-a-product-record.html): Validate API response envelopes and product fields before turning JSON into a decision, while preserving missing data and uncertainty.
 - [2026 Strategic Review: Amazon Data Acquisition Solutions | Pangolinfo](https://blog.pangolinfo.com/articles/2026-amazon-data-acquisition-strategic-review.html): Strategic analysis of 2026 Amazon data acquisition landscape. In-depth technical comparison of Pangolinfo Scrape API, Bright Data, and Oxylabs.
-- [How Fast Will It Arrive? Free, Paid, and Fastest Delivery With the Amazon Delivery Time API](https://blog.pangolinfo.com/articles/amazon-scraper-api-delivery-time.html): amzDeliveryTime returns standard, free-shipping, paid-shipping and fastest delivery by marketplace and ZIP code — plus leadTime and frequentlyReturnedItem signals that change the promise, at 2 credits per request.
 
 ## 博客指南（中文）
 
 - [该查哪个 Amazon 站点，邮编什么时候会改变答案？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-marketplace-zipcode.html): 按买家实际购买的市场选站点，邮编影响价格、Offer 或库存变化时按邮编指定，并先把 13 个站点值、9204 和小测试说清。
+- [多久能到？用 Amazon Delivery Time API 看免费、付费与最快送达](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-delivery-time.html): amzDeliveryTime 按站点与邮编返回标准、免运费、付费与最快送达，以及会改变承诺的 leadTime 与 frequentlyReturnedItem 信号，每次请求 2 积点。
 - [Amazon API 返回空结果：是没找到、站点不对，还是请求失败？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html): Amazon API 空结果可能是已计费的 9204、可重试的 9200、9206 重定向，或成功的空列表——先读状态码再选下一步。
 - [同步还是回调：Amazon Scraper API 的异步模式该用在什么时候？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-sync-vs-async.html): 同步在 HTTP 响应里直接返回解析结果；回调先返回任务 ID，稍后把结果 POST 到你的端点。按作业能等多久，并核对 JSON-only、计费和 webhook 要求来选。
 - [高级 Amazon 数据提取：电商智能最佳实践](https://blog.pangolinfo.com/zh/articles/advanced-amazon-data-extraction-best-practices.html): 用于大规模 Amazon 产品数据提取、定价情报和客户评论分析的验证技术。
@@ -67,7 +68,6 @@ Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore) provides real-time Amazon d
 - [API 数据何时被观察？时间戳与数据时效边界](https://blog.pangolinfo.com/zh/articles/api-observation-timestamps-and-data-freshness.html): 如何判断 API 价格数据是否足以支持决策？本文区分请求与接收时间和源观察时间，说明如何核对字段契约并按风险设定刷新规则。
 - [2026年亚马逊数据采集指南：完整技术对比](https://blog.pangolinfo.com/zh/articles/amazon-scraping-api-comprehensive-guide-2025.html): Deep dive into Amazon scraping APIs: Pangolin, Bright Data, Oxylabs, ScraperAPI. Learn about ad intelligence, real-time data extraction, and cost optimization.
 - [2026 战略评估：亚马逊数据采集解决方案 | Pangolinfo](https://blog.pangolinfo.com/zh/articles/2026-amazon-data-acquisition-strategic-review.html): 2026年亚马逊数据采集格局战略分析。Pangolinfo与Bright Data深度技术对比。全面覆盖广告情报、ROI和技术基准测试。
-- [多久能到？用 Amazon Delivery Time API 看免费、付费与最快送达](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-delivery-time.html): amzDeliveryTime 按站点与邮编返回标准、免运费、付费与最快送达，以及会改变承诺的 leadTime 与 frequentlyReturnedItem 信号，每次请求 2 积点。
 
 ## Optional
 
