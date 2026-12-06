@@ -5,7 +5,7 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://blog.pangolinfo.com/assets/pangolinfo-icon.webp</url>
@@ -18,7 +18,29 @@
                 <!-- Article: Which Amazon Marketplace Should You Query — and When Does ZIP Code Change the Answer? -->
                 <!-- Article: An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request? -->
                 <!-- Article: How Fast Will It Arrive? Free, Paid, and Fastest Delivery With the Amazon Delivery Time API -->
+                <!-- Article: Same ASIN, Different Sellers: How to Compare Amazon Offers Before You Buy or Price -->
         <item>
+            <title>Same ASIN, Different Sellers: How to Compare Amazon Offers Before You Buy or Price</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-follow-seller.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-follow-seller.html</guid>
+            <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>The Amazon Follow Seller API returns every competing offer for one ASIN — options, price, delivery, shipsFrom, soldBy and isFeatured — so you can compare total cost, not just the headline price, at 1 credit per request.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: 同一个 ASIN，不同卖家：买之前或定价前，怎么比 Amazon 报价 -->
+        <item>
+            <title>同一个 ASIN，不同卖家：买之前或定价前，怎么比 Amazon 报价</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-follow-seller.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-follow-seller.html</guid>
+            <pubDate>Mon, 07 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Amazon Follow Seller API 返回同一 ASIN 的全部竞争报价——成色/购买选项、价格、送达、发货方、卖家与置顶标识——让你比的是总成本而不是只看标价，每次请求 1 积点。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+<item>
             <title>How Fast Will It Arrive? Free, Paid, and Fastest Delivery With the Amazon Delivery Time API</title>
             <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-delivery-time.html</link>
             <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-delivery-time.html</guid>
