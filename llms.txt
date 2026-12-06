@@ -19,6 +19,7 @@ Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore) provides real-time Amazon d
 
 ## Blog guides (English)
 
+- [Same ASIN, Different Sellers: How to Compare Amazon Offers Before You Buy or Price](https://blog.pangolinfo.com/articles/amazon-scraper-api-follow-seller.html): The Amazon Follow Seller API returns every competing offer for one ASIN — options, price, delivery, shipsFrom, soldBy and isFeatured — so you can compare total cost, not just the headline price, at 1 credit per request.
 - [How Fast Will It Arrive? Free, Paid, and Fastest Delivery With the Amazon Delivery Time API](https://blog.pangolinfo.com/articles/amazon-scraper-api-delivery-time.html): amzDeliveryTime returns standard, free-shipping, paid-shipping and fastest delivery by marketplace and ZIP code — plus leadTime and frequentlyReturnedItem signals that change the promise, at 2 credits per request.
 - [An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request?](https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html): Empty Amazon API results can mean a billed 9204, a retryable 9200, a 9206 redirect, or a successful empty list — read the status code first and choose the right next step.
 - [Which Amazon Marketplace Should You Query — and When Does ZIP Code Change the Answer?](https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html): Pick the Amazon site your shopper actually buys on, then set ZIP code when delivery context changes price, offer, or availability — with site values, 9204, and a small test first.
@@ -45,6 +46,7 @@ Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore) provides real-time Amazon d
 
 ## 博客指南（中文）
 
+- [同一个 ASIN，不同卖家：买之前或定价前，怎么比 Amazon 报价](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-follow-seller.html): Amazon Follow Seller API 返回同一 ASIN 的全部竞争报价——成色/购买选项、价格、送达、发货方、卖家与置顶标识——让你比的是总成本而不是只看标价，每次请求 1 积点。
 - [该查哪个 Amazon 站点，邮编什么时候会改变答案？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-marketplace-zipcode.html): 按买家实际购买的市场选站点，邮编影响价格、Offer 或库存变化时按邮编指定，并先把 13 个站点值、9204 和小测试说清。
 - [多久能到？用 Amazon Delivery Time API 看免费、付费与最快送达](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-delivery-time.html): amzDeliveryTime 按站点与邮编返回标准、免运费、付费与最快送达，以及会改变承诺的 leadTime 与 frequentlyReturnedItem 信号，每次请求 2 积点。
 - [Amazon API 返回空结果：是没找到、站点不对，还是请求失败？](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html): Amazon API 空结果可能是已计费的 9204、可重试的 9200、9206 重定向，或成功的空列表——先读状态码再选下一步。
