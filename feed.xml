@@ -5,7 +5,7 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://blog.pangolinfo.com/assets/pangolinfo-icon.webp</url>
@@ -19,7 +19,29 @@
                 <!-- Article: An Empty Amazon API Response: No Result, Wrong Marketplace, or Failed Request? -->
                 <!-- Article: How Fast Will It Arrive? Free, Paid, and Fastest Delivery With the Amazon Delivery Time API -->
                 <!-- Article: Same ASIN, Different Sellers: How to Compare Amazon Offers Before You Buy or Price -->
+                <!-- Article: What Is This Seller Selling Now? How to Monitor a Competitor Seller&#x27;s Catalog With amzProductOfSeller -->
         <item>
+            <title>What Is This Seller Selling Now? How to Monitor a Competitor Seller&#x27;s Catalog With amzProductOfSeller</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-seller-products.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-seller-products.html</guid>
+            <pubDate>Tue, 08 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>The Amazon Seller Products API (amzProductOfSeller) returns one seller&#x27;s catalog by marketplace and category — asin, title, price, star, rating and image — so you can watch a competitor&#x27;s assortment change at 1 credit per fetch.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: 这个卖家现在在卖什么？用 amzProductOfSeller 监控竞争卖家目录 -->
+        <item>
+            <title>这个卖家现在在卖什么？用 amzProductOfSeller 监控竞争卖家目录</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-seller-products.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-seller-products.html</guid>
+            <pubDate>Tue, 08 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Amazon Seller Products API（amzProductOfSeller）按站点与类目返回一个卖家的目录——ASIN、标题、价格、评分、评分数与图片——用它监控竞争卖家的选品组合变化，每次成功抓取 1 积点。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+<item>
             <title>Same ASIN, Different Sellers: How to Compare Amazon Offers Before You Buy or Price</title>
             <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-follow-seller.html</link>
             <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-follow-seller.html</guid>
