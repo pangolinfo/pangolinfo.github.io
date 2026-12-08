@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://blog.pangolinfo.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/" />
@@ -76,6 +76,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-review-api-vs-product-api.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html" />
+  </url>
+  <url>
+    <loc>https://blog.pangolinfo.com/articles/amazon-scraper-api-best-sellers.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-best-sellers.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-best-sellers.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-best-sellers.html" />
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/articles/amazon-scraper-api-browser-key-architecture.html</loc>
@@ -184,14 +191,14 @@
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/blog.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/blog.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/blog.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/blog.html" />
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/zh/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/" />
@@ -265,6 +272,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-review-api-vs-product-api.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-review-api-vs-product-api.html" />
+  </url>
+  <url>
+    <loc>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-best-sellers.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-best-sellers.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-best-sellers.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-best-sellers.html" />
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-browser-key-architecture.html</loc>
@@ -373,7 +387,7 @@
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/zh/blog.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/blog.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/blog.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/blog.html" />
