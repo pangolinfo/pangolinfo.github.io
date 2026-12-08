@@ -5,7 +5,7 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Tue, 08 Dec 2026 00:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://blog.pangolinfo.com/assets/pangolinfo-icon.webp</url>
@@ -20,7 +20,29 @@
                 <!-- Article: How Fast Will It Arrive? Free, Paid, and Fastest Delivery With the Amazon Delivery Time API -->
                 <!-- Article: Same ASIN, Different Sellers: How to Compare Amazon Offers Before You Buy or Price -->
                 <!-- Article: What Is This Seller Selling Now? How to Monitor a Competitor Seller&#x27;s Catalog With amzProductOfSeller -->
+                <!-- Article: Who Tops the Chart? How to Track Amazon Best Sellers by Category With amzBestSellers -->
         <item>
+            <title>Who Tops the Chart? How to Track Amazon Best Sellers by Category With amzBestSellers</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-best-sellers.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-best-sellers.html</guid>
+            <pubDate>Wed, 09 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>The Amazon Best Sellers API (amzBestSellers) returns one category&#x27;s ranked leaders — rank, asin, price, star, rating and image — at 1 credit per fetch, so you can watch the leaderboard move over time.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: 谁在领跑类目榜？用 amzBestSellers 监控 Amazon 热卖榜单 -->
+        <item>
+            <title>谁在领跑类目榜？用 amzBestSellers 监控 Amazon 热卖榜单</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-best-sellers.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-best-sellers.html</guid>
+            <pubDate>Wed, 09 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Amazon Best Sellers API（amzBestSellers）按站点返回一个类目的热卖榜单领军者——排名、ASIN、价格、评分、评分数与图片——每次成功抓取 1 积点，随时间观察榜单变化。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+<item>
             <title>What Is This Seller Selling Now? How to Monitor a Competitor Seller&#x27;s Catalog With amzProductOfSeller</title>
             <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-seller-products.html</link>
             <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-seller-products.html</guid>
