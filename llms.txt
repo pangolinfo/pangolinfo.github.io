@@ -19,6 +19,7 @@ Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore) provides real-time Amazon d
 
 ## Blog guides (English)
 
+- [What's New in This Category? How to Track Amazon New Releases With amzNewReleases](https://blog.pangolinfo.com/articles/amazon-scraper-api-new-releases.html): The Amazon New Releases API (amzNewReleases) returns one category's early entries — asin, rank, price, star, rating and image — at 1 credit per fetch, so you can follow pagination and isolate what just appeared.
 - [Who Tops the Chart? How to Track Amazon Best Sellers by Category With amzBestSellers](https://blog.pangolinfo.com/articles/amazon-scraper-api-best-sellers.html): The Amazon Best Sellers API (amzBestSellers) returns one category's ranked leaders — rank, asin, price, star, rating and image — at 1 credit per fetch, so you can watch the leaderboard move over time.
 - [What Is This Seller Selling Now? How to Monitor a Competitor Seller's Catalog With amzProductOfSeller](https://blog.pangolinfo.com/articles/amazon-scraper-api-seller-products.html): The Amazon Seller Products API (amzProductOfSeller) returns one seller's catalog by marketplace and category — asin, title, price, star, rating and image — so you can watch a competitor's assortment change at 1 credit per fetch.
 - [Same ASIN, Different Sellers: How to Compare Amazon Offers Before You Buy or Price](https://blog.pangolinfo.com/articles/amazon-scraper-api-follow-seller.html): The Amazon Follow Seller API returns every competing offer for one ASIN — options, price, delivery, shipsFrom, soldBy and isFeatured — so you can compare total cost, not just the headline price, at 1 credit per request.
@@ -48,6 +49,7 @@ Pangolinfo (PANGOLIN INFO TECH PTE. LTD., Singapore) provides real-time Amazon d
 
 ## 博客指南（中文）
 
+- [这个类目新上了什么？用 amzNewReleases 追踪 Amazon 新品榜单](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-new-releases.html): Amazon New Releases API（amzNewReleases）按站点返回一个类目的新品榜条目——ASIN、排名、价格、评分、评分数与图片——每次成功抓取 1 积点，并跟随分页看到刚出现的新品。
 - [谁在领跑类目榜？用 amzBestSellers 监控 Amazon 热卖榜单](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-best-sellers.html): Amazon Best Sellers API（amzBestSellers）按站点返回一个类目的热卖榜单领军者——排名、ASIN、价格、评分、评分数与图片——每次成功抓取 1 积点，随时间观察榜单变化。
 - [这个卖家现在在卖什么？用 amzProductOfSeller 监控竞争卖家目录](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-seller-products.html): Amazon Seller Products API（amzProductOfSeller）按站点与类目返回一个卖家的目录——ASIN、标题、价格、评分、评分数与图片——用它监控竞争卖家的选品组合变化，每次成功抓取 1 积点。
 - [同一个 ASIN，不同卖家：买之前或定价前，怎么比 Amazon 报价](https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-follow-seller.html): Amazon Follow Seller API 返回同一 ASIN 的全部竞争报价——成色/购买选项、价格、送达、发货方、卖家与置顶标识——让你比的是总成本而不是只看标价，每次请求 1 积点。
