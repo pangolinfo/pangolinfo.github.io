@@ -5,7 +5,7 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://blog.pangolinfo.com/assets/pangolinfo-icon.webp</url>
@@ -22,7 +22,29 @@
                 <!-- Article: What Is This Seller Selling Now? How to Monitor a Competitor Seller&#x27;s Catalog With amzProductOfSeller -->
                 <!-- Article: Who Tops the Chart? How to Track Amazon Best Sellers by Category With amzBestSellers -->
                 <!-- Article: What&#x27;s New in This Category? How to Track Amazon New Releases With amzNewReleases -->
+                <!-- Article: What&#x27;s Actually on the Shelf? How to Read a Full Amazon Category With amzProductOfCategory -->
         <item>
+            <title>What&#x27;s Actually on the Shelf? How to Read a Full Amazon Category With amzProductOfCategory</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-category-products.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-category-products.html</guid>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>The Amazon Category Products API (amzProductOfCategory) returns one category node&#x27;s full shelf — asin, title, price, star, rating and image — at 1 credit per fetch, so you can walk pagination and read the whole assortment.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: 货架上到底有什么？用 amzProductOfCategory 读全一个 Amazon 类目 -->
+        <item>
+            <title>货架上到底有什么？用 amzProductOfCategory 读全一个 Amazon 类目</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-category-products.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-category-products.html</guid>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Amazon Category Products API（amzProductOfCategory）按类目节点返回整层货架——ASIN、标题、价格、评分、评分数与图片——每次成功抓取 1 积点，并跟随分页读全整个品类。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+<item>
             <title>What&#x27;s New in This Category? How to Track Amazon New Releases With amzNewReleases</title>
             <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-new-releases.html</link>
             <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-new-releases.html</guid>
