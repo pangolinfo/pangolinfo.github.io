@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://blog.pangolinfo.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/" />
@@ -127,6 +127,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-follow-seller.html" />
   </url>
   <url>
+    <loc>https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" />
+  </url>
+  <url>
     <loc>https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html</loc>
     <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html" />
@@ -212,14 +219,14 @@
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/blog.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/blog.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/blog.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/blog.html" />
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/zh/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/" />
@@ -344,6 +351,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-follow-seller.html" />
   </url>
   <url>
+    <loc>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" />
+  </url>
+  <url>
     <loc>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-marketplace-zipcode.html</loc>
     <lastmod>2026-12-05</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html" />
@@ -429,7 +443,7 @@
   </url>
   <url>
     <loc>https://blog.pangolinfo.com/zh/blog.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://blog.pangolinfo.com/blog.html" />
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://blog.pangolinfo.com/zh/blog.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://blog.pangolinfo.com/blog.html" />
