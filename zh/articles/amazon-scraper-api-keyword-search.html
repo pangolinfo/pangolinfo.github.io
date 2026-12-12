@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO Meta Tags -->
+<title>自然排名不是广告排名：用 amzKeyword 读懂一页 Amazon 搜索结果</title>
+<meta content="Amazon Keyword Search API（amzKeyword）按关键词返回一页搜索结果——自然排名、SP 广告排名、徽章、销量与配送——每页 1 积点，看见消费者真正看到的位置。" name="description"/>
+<meta content="Amazon 关键词搜索 API, amzKeyword, 自然排名 spRank, sponsored badge, nextPage 分页, platform pc mobile, bizContext.zipcode" name="keywords"/>
+<meta content="Pangol Info Scrape API" name="author"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="自然排名不是广告排名：用 amzKeyword 读懂一页 Amazon 搜索结果" property="og:title"/>
+<meta content="Amazon Keyword Search API（amzKeyword）按关键词返回一页搜索结果——自然排名、SP 广告排名、徽章、销量与配送——每页 1 积点，看见消费者真正看到的位置。" property="og:description"/>
+<meta content="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html" property="og:url"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-keyword-search-zh.webp" property="og:image"/>
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-keyword-search-zh.webp" name="twitter:image"/>
+<meta content="自然排名不是广告排名：用 amzKeyword 读懂一页 Amazon 搜索结果" name="twitter:title"/>
+<meta content="Amazon Keyword Search API（amzKeyword）按关键词返回一页搜索结果——自然排名、SP 广告排名、徽章、销量与配送——每页 1 积点，看见消费者真正看到的位置。" name="twitter:description"/>
+<!-- Canonical URL -->
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html" rel="canonical"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" hreflang="en" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" hreflang="x-default" rel="alternate"/>
+<!-- Schema.org Article Markup -->
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "自然排名不是广告排名：用 amzKeyword 读懂一页 Amazon 搜索结果",
+  "description": "Amazon Keyword Search API（amzKeyword）按关键词返回一页搜索结果——自然排名、SP 广告排名、徽章、销量与配送——每页 1 积点，看见消费者真正看到的位置。",
+  "author": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.pangolinfo.com/assets/pangolinfo-icon.webp"
+    }
+  },
+  "image": [
+    "https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-keyword-search-zh.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html"
+  },
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13"
+}
+    </script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pangolin: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49'
+                        },
+                        accent: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #030712;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .liquid-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            border-radius: 50%;
+            animation: blob 10s infinite alternate;
+        }
+
+        @keyframes blob {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Article Styles */
+        article {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        article h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            color: #38bdf8;
+            scroll-margin-top: 100px;
+        }
+
+        article h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            color: #a855f7;
+            scroll-margin-top: 100px;
+        }
+
+        article p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        article ul,
+        article ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        article li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        article code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #ffa726;
+        }
+
+        article pre {
+            background: #1e293b !important;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            scrollbar-color: #475569 #1e293b;
+            scrollbar-width: thin;
+        }
+
+        article pre::-webkit-scrollbar { height: 10px; }
+        article pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb { background: #475569; border: 2px solid #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        article pre::-webkit-scrollbar-corner { background: #1e293b; }
+
+        article pre code {
+            background: none;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        /* Table of Contents Styles */
+        .toc-link {
+            display: block;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .toc-link:hover {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .toc-link.active {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            font-weight: 600;
+        }
+
+        .toc-link-sub {
+            padding-left: 24px;
+            font-size: 13px;
+        }
+
+        /* Sticky Sidebar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Code Copy Button */
+        .code-block-wrapper {
+            position: relative;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .code-block-wrapper:hover .copy-code-btn {
+            opacity: 1;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .copy-code-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #10b981;
+        }
+
+        .copy-code-btn i {
+            font-size: 14px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .topic-cluster-nav h2 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.3; color: #38bdf8; }
+        .topic-cluster-nav p { margin-bottom: 0.5rem; }
+        .topic-cluster-nav li { margin-bottom: 0; }
+        .topic-cluster-nav a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+</style>
+<link rel="icon" href="/assets/pangolinfo-icon-32.webp" type="image/webp" sizes="32x32">
+<link rel="icon" href="/Pangolin.ico" type="image/x-icon">
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-white">
+<div class="liquid-wrapper">
+<div class="blob bg-accent-purple w-96 h-96 top-0 left-0 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-cyan w-96 h-96 top-0 right-0 translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-pink w-96 h-96 bottom-0 left-20 translate-y-1/2 mix-blend-multiply"></div>
+<div class="blob bg-pangolin-500 w-80 h-80 bottom-20 right-20 mix-blend-multiply"></div>
+</div>
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+<div class="glass-card rounded-full mt-4 mx-auto w-full min-w-0 max-w-[min(72rem,100vw)] px-6 py-3 flex justify-between items-center">
+<a class="flex items-center gap-3 min-w-0 md:shrink-0" href="/index.html">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full min-w-0" width="182" height="36" decoding="async" />
+</a>
+<div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+<a class="nav-link hover:text-white transition" href="/index.html#home">Home</a>
+<a class="nav-link hover:text-white transition" href="/index.html#solutions">Solutions</a>
+<a class="nav-link hover:text-white transition" href="/index.html#use-cases">Use Cases</a>
+<a class="nav-link hover:text-white transition" href="/blog.html">Blog</a>
+<a class="nav-link hover:text-white transition" href="https://docs.pangolinfo.com/en-index">Docs</a>
+<a class="nav-link hover:text-white transition" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Language Switcher -->
+<div class="language-switcher">
+<a class="language-btn" href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html">
+<span>🇺🇸</span>
+<span>English</span>
+</a>
+</div>
+<!-- Get API Key Button -->
+<a class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-semibold transition hover:shadow-lg hover:shadow-accent-cyan/20" href="https://tool.pangolinfo.com/">
+                    Get API Key
+                </a>
+</div>
+</div>
+</nav>
+<!-- Article Header -->
+<section class="relative pt-40 pb-12 px-6"><div class="max-w-7xl mx-auto text-center">
+<div class="inline-block mb-4 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-accent-cyan tracking-wider uppercase">Amazon API · 集成指南</div>
+<h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">自然排名不是广告排名：用 amzKeyword 读懂一页 Amazon 搜索结果</h1>
+<p class="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">Amazon Keyword Search API（amzKeyword）按关键词返回一页搜索结果——自然排名、SP 广告排名、徽章、销量与配送——每页 1 积点，看见消费者真正看到的位置。</p>
+<div class="flex items-center justify-center gap-6 text-sm text-gray-400"><time datetime="2026-12-13">2026年12月13日</time><span><i class="far fa-clock mr-2"></i>9 分钟阅读</span><span><i class="far fa-user mr-2"></i>Pangol Info Team</span></div>
+</div></section>
+<!-- Article Content with Sidebar -->
+<section class="relative px-6 pb-20"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2"><article class="glass-card rounded-3xl p-8 md:p-12">
+<figure class="mb-8"><img alt="示意图：一页搜索结果的三个字段——rank 自然位置、spRank 广告位置、badge 与 delivery 背景。" class="w-full rounded-2xl border border-white/10" loading="eager" src="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-keyword-search-zh.webp" width="2100" height="900" fetchpriority="high" decoding="async" srcset="/assets/article-covers/amazon-scraper-api-keyword-search-zh-1024.webp 1024w, /assets/article-covers/amazon-scraper-api-keyword-search-zh.webp 2100w" sizes="(max-width: 640px) calc(100vw - 112px), (max-width: 1024px) calc(100vw - 96px), 928px"/><figcaption class="text-sm text-gray-400 mt-3 text-center">一页搜索结果——自然排名与广告排名分开看。</figcaption></figure>
+<p class="text-xl text-gray-300 font-medium mb-8">打开一页 Amazon 搜索结果，你看到的其实是两场叠在一起的竞争。有些商品靠自然位置站住，有些商品是花钱买来的位置，而区分两者的标签很小、很容易看漏——当你把标题和价格抄进表格时，它恰好是最先被丢掉的字段。如果你要决定哪些关键词值得投竞价、哪个竞品真正赢下了一个查询，或者自己的商品在消费者看得到的地方是否可见，你需要把两种排名分开记录。Amazon Keyword Search API 就是为此存在的。用一个解析器 <code>amzKeyword</code>，你可以按消费者实际看到的样子采集一个关键词的搜索页——自然排名、SP 广告排名、徽章、销量信号与配送背景，一并装进一页结构化数据。</p>
+<h2 id="section-1">一页搜索结果，是两个排名</h2><p><a href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" rel="noopener" target="_blank">Amazon 数据采集 API</a>的产品页按对象把解析器分组。关键词搜索返回一个查询的一页结果。商品详情返回一个 ASIN 的完整记录，<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-product-detail.html" rel="noopener" target="_blank">商品详情指南</a>正是逐条读 listing 本身。类目商品返回一个节点整层货架，<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-category-products.html" rel="noopener" target="_blank">类目商品指南</a>就是跟随分页把它拼完整的。Best Sellers 返回一个类目的头部商品。<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-parser-choice.html" rel="noopener" target="_blank">解析器选择指南</a>把这条分界讲得很清楚：关键词页给不了你某个 listing 的变体和优惠券，商品记录也给不了你今天你的关键词的第一个 SP 广告位是谁。</p><p>这种分离正是这个解析器的全部意义。你的 ASIN 可以排在自然第 4 位，却完全没有广告出现；而一个自然结果里根本找不到的竞品，可以在它上面占着 SP 第 1 位。如果你的工具把两者合并成一个“位置”，你会把一场消费者从来没看见的胜利报成成绩，或者漏掉一场正在悄悄输掉的广告竞价。本指南讲的是如何正确读懂这一页；把关键词页变成可执行的选品候选清单，则是<a href="https://blog.pangolinfo.com/zh/articles/amazon-keyword-search-asin-shortlist.html" rel="noopener" target="_blank">从关键词搜索到 ASIN 候选清单</a>的工作流，它从本指南结束的地方接续。</p><h2 id="section-2">amzKeyword 实际请求什么</h2><p><a href="https://docs.pangolinfo.com/cn-api-reference/amazonApi/keyword-search" rel="noopener" target="_blank">官方 Amazon 关键词搜索文档</a>只记录了同一个端点：<code>POST https://scrapeapi.pangolinfo.com/api/v1/scrape</code>，使用 Bearer Token 调用，<code>parserName</code> 固定为 <code>amzKeyword</code>。你有两种方式指定目标页：同时传 <code>site</code> 与作为关键词的 <code>content</code>；或者传完整的搜索 <code>url</code>（例如 <code>https://www.amazon.com/s?k=coffee</code>），此时可以不传 <code>site</code> 和 <code>content</code>。生产环境建议默认使用 <code>url</code> 形态：它保留你实际捕获的完整查询，包括链接中已有的筛选参数，而不是把一次搜索拆成零件再拼回去。</p><p>站点列表仍是文档记录的同 13 个值——<code>amz_us</code>、<code>amz_de</code>、<code>amz_uk</code>、<code>amz_jp</code>、<code>amz_fr</code>、<code>amz_it</code>、<code>amz_es</code>、<code>amz_ca</code>、<code>amz_au</code>、<code>amz_mx</code>、<code>amz_sa</code>、<code>amz_ae</code>、<code>amz_br</code>。给美国站的关键词，哪怕单词一模一样，在德国站也不是同一次查询。选消费者真正购买的站点，并把这个选择绑在每一次快照上，正如<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-marketplace-zipcode.html" rel="noopener" target="_blank">站点与邮编指南</a>所细述的。</p><p>还有一个格式决定已经替你做好了，这让预算变得简单。对 <code>amzKeyword</code> 而言，<code>format</code> 固定为 <code>json</code>，每次请求 1 积点。这里没有 Raw HTML 或 Markdown 变体可供比价——你买的是解析好的页面，<code>rank</code> 和 <code>spRank</code> 是可以直接排序的数字，而不是要你重新解析的标记。一次最小的同步请求如下：</p><pre><code class="language-javascript">{
+  &quot;url&quot;: &quot;https://www.amazon.com/s?k=coffee&quot;,
+  &quot;parserName&quot;: &quot;amzKeyword&quot;,
+  &quot;platform&quot;: &quot;mobile&quot;,
+  &quot;format&quot;: &quot;json&quot;
+}</code></pre><h2 id="section-3">rank、spRank 与 sponsored：读对那个数字</h2><p>每条结果的解析记录位于 <code>data.json[].data.results[]</code>，共 12 个文档字段：<code>asin</code>、<code>title</code>、<code>price</code>、<code>star</code>、<code>rating</code>、<code>image</code>、<code>sales</code>、<code>rank</code>、<code>sponsored</code>、<code>spRank</code>、<code>badge</code> 与 <code>delivery</code>。其中三个决定了你是否读对了这一页。</p><p><code>rank</code> 是自然排名，<code>spRank</code> 是 SP 广告排名，<code>sponsored</code> 是告诉你某一行属于哪一类的广告标识。不要把它们平均，不要取较小值当“位置”，也不要把 <code>spRank</code> 报成你自己挣来的可见度。一个竞品可以在第一页没有任何自然位置、却占着 SP 第 1 位；你的 ASIN 也可能正好相反。把两者作为同一关键词、站点与邮编下的两条独立序列来追踪，每一条的变动就变成一个决定：加价、防守，还是先改 listing。</p><p>产品页对此说得非常直接，标题段落就是“缺少广告位，搜索结果就不完整”，且 Pangolinfo 公开其 SP 广告位抓取率的每日监测目标基线为 90%+。把这句话读作一条可以用你自己的关键词去检验的质量主张，而不是对任何单次查询的保证：实际可见度仍会随关键词、站点、地区和 Amazon 当时投放什么而变化。正确的习惯是每次都把 <code>sponsored</code> 标识和两个排名一起保存，这样日后审计时不需要猜某一行到底是哪一种位置。</p><h2 id="section-4">其余字段：徽章、销量与配送</h2><p>两种排名分开之后，其余字段把一张截图变成证据。<code>badge</code> 记录 Amazon 在该结果上展示的徽章；<code>sales</code> 携带页面上显示的商品销量信号；<code>delivery</code> 是一个对象，装着该结果在本次捕获上下文中的配送时间。它们与 <code>asin</code>、<code>title</code>、<code>price</code>、<code>star</code>、<code>rating</code>、<code>image</code> 一起，在不发第二次请求的情况下，给出 listing 身份和头部商业信号。</p><p>按这个顺序使用它们。第一，谁占着自然位置、谁占着广告位置。第二，持有者各自展示什么徽章和销量信号。第三，每个结果在你捕获的邮编下承诺什么配送。同样是一个 SP 广告位，配送快、销量信号强的，和两者皆无的，是完全不同的竞争事实；当配送本身就是你的决策时，<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-delivery-time.html" rel="noopener" target="_blank">配送时效指南</a>讲了如何深读那个配送对象。同样重要的是这个解析器不给什么：它不返回某个 ASIN 背后完整的商品记录。当一条关键词结果成为你真正打算行动的候选品时，把 ASIN 交给 <code>amzProductDetail</code>，去读 listing 本身。</p><h2 id="section-5">PC、mobile 与邮编：你捕获的是哪个版本的页面</h2><p>搜索页不是只有一页。Amazon 会给出 PC 视图和 mobile 视图，<code>platform</code> 是说明你向爬虫要了哪一种视图的顶层字段。不传时默认使用 PC；显式传 <code>platform: &quot;pc&quot;</code> 或 <code>&quot;mobile&quot;</code>，才向爬虫指定设备。mobile 只适用于美国站，并且服务端会用 <code>10041</code> 覆盖 <code>bizContext.zipcode</code>——所以一次 mobile 捕获从构造上就是美国站、<code>10041</code> 锚定的快照，无论你传了什么邮编。</p><p>对 PC 搜索，<code>bizContext.zipcode</code> 按预期工作：为该站点传入受支持的邮编，或者省略、由服务端从该站点的邮编池中随机选择。无论哪种，响应都会在 <code>data.zipcode</code> 返回实际使用的邮编，所以请把它和每次快照一起记录。在 <code>10041</code> 观察到的排名和在 <code>90001</code> 观察到的排名是两次不同的观察，只因关键词相同就合并它们，是监控看板凭空制造“变动”的常用方式。如果两次快照的价格或配送承诺不同，先核对实际邮编再归因于市场——<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-empty-results.html" rel="noopener" target="_blank">空结果指南</a>是区分上下文变化与请求失败的清单。</p><h2 id="section-6">分页、输送模式与积点费率</h2><p>关键词分页走的是响应字段，不走页码参数。在同步响应中，查看 <code>data.json[].data.nextPage</code> 是否有非空链接。如果是相对路径，以响应里的 <code>data.url</code>（本页的 Amazon URL）为基准解析成绝对 URL；如果已经是绝对链接则直接使用，并保留查询参数。把得到的完整链接填入下一次请求的 <code>url</code>，继续使用相同的 <code>parserName</code> 和 <code>format: &quot;json&quot;</code>；当某一页没有再返回下一页链接时，停止请求。指定页面的始终是 <code>url</code>，不需要另传页码字段。</p><p>批量任务走同一端点：传入 <code>bizContext.callbackUrl</code>（一个可公网访问的回调地址）即进入异步。提交后先返回 <code>taskId</code>；抓取完成后，解析结果直接 POST 到你的回调地址，而不是同步响应的 <code>data.json</code> 数组封装，<code>taskId</code> 与 <code>pointCost</code> 位于回调顶层。请按 <code>taskId</code> 幂等处理回调，在可靠保存结果后返回 HTTP 2xx，并预期投递失败时会自动重试。异步要求 <code>format: &quot;json&quot;</code>，受理时冻结积点、终态结算；未获取到内容会退还冻结积点，但解析完成后回调投递失败不退还已完成的那次抓取。两种模式如何取舍见<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-sync-vs-async.html" rel="noopener" target="_blank">同步与异步指南</a>，批量关键词如何按套餐测算见<a href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-credit-planning.html" rel="noopener" target="_blank">积点规划指南</a>。</p><p>预算算术刻意保持简单：每次成功抓取 1 积点；注册后每月 60 次免费额度、无需信用卡，见<a href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" rel="noopener" target="_blank">Amazon 数据采集 API</a>与中文<a href="https://www.pangolinfo.com/zh/pricing-zh/" rel="noopener" target="_blank">价格页</a>。一个关键词、一页、1 积点——所以 50 个关键词每天跑一遍，光首页就是每天 50 积点，之后每多一页再加 1 积点。跑之前就定好每个关键词的页深，而不是等账单出来再定。</p><h2 id="section-7">按关键词决策的方式做测试</h2><p>不要用一个没人买的关键词验证这个解析器。选三个你真的会行动的问题：一个你正在投竞价的词、一个被竞品占住的词、一个你考虑进入的词。每个词都在 PC 上用固定邮编捕获第一页，把响应里的实际 <code>data.zipcode</code> 记下来，并分开写清自然位置持有者、SP 持有者，以及各自的徽章与配送背景。然后用 mobile 捕获同一关键词，确认哪些差异是设备视图、哪些是市场变动。</p><p>再测试两个会腐蚀关键词数据的坏习惯。第一，对 <code>nextPage</code> 只多跟一页，确认你的流水线在链接消失时干净停止。第二，用你自己控制的回调地址跑一次异步，确认接收端按 <code>taskId</code> 落库、且能承受重复投递。若两项都成立，你得到的是一份经得起复盘的关键词数据：每一行都知道自己的关键词、站点、平台、实际邮编、自然排名、广告排名、徽章、销量信号与配送承诺。这正是截图与市场证据的区别——也是你的竞价、listing 与选品决策真正需要的那份输入。</p>
+</article>
+<div class="glass-card rounded-3xl p-8 mt-8"><h2 class="text-2xl font-bold mb-3 text-white">了解 Amazon 数据采集 API</h2><p class="text-gray-300 mb-4">查看当前产品信息和官方请求文档。</p><a class="text-accent-cyan hover:underline" href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" rel="noopener" target="_blank">Amazon 数据采集 API</a></div>
+</div>
+<aside class="lg:col-span-1"><div class="sidebar-sticky space-y-6"><div class="glass-card rounded-2xl p-6"><h2 class="text-lg font-bold mb-4 text-white">本文目录</h2><nav aria-label="目录" class="space-y-1"><a class="toc-link" href="#section-1">一页搜索结果，是两个排名</a><a class="toc-link" href="#section-2">amzKeyword 实际请求什么</a><a class="toc-link" href="#section-3">rank、spRank 与 sponsored：读对那个数字</a><a class="toc-link" href="#section-4">其余字段：徽章、销量与配送</a><a class="toc-link" href="#section-5">PC、mobile 与邮编：你捕获的是哪个版本的页面</a><a class="toc-link" href="#section-6">分页、输送模式与积点费率</a><a class="toc-link" href="#section-7">按关键词决策的方式做测试</a></nav></div>
+<a class="glass-card rounded-2xl p-6 block product-card group" href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" rel="noopener" target="_blank"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-code text-white text-2xl"></i></div><h3 class="text-lg font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Amazon 数据采集 API</h3><p class="text-gray-400 text-sm">查看当前产品信息和官方请求文档。</p></a></div></aside>
+</div></div></section>
+<!-- Footer -->
+<footer class="border-t border-white/10 bg-black/20 backdrop-blur-lg pt-16 pb-10 px-6 relative z-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full" width="203" height="40" loading="lazy" decoding="async" />
+</img></div>
+<div class="text-gray-300 mb-4">Professional Amazon scraping API and e-commerce data extraction
+                    solutions for businesses worldwide.</div>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Products</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/zh/amazon-shuju-caiji-api/" target="_blank">Amazon Scraping API</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amz-data-tracker/" target="_blank">AMZ Data
+                            Tracker</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Resources</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-index">API Documentation</a>
+</li>
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-api-reference/authApi/auth?playground=open">API Playground</a></li>
+<li><a class="hover:text-white" href="../index.html#articles">Blog Articles</a></li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Company</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/" target="_blank">Official Website</a></li>
+<li><a class="hover:text-white" href="https://tool.pangolinfo.com/">Console</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pangolin-scrapeapi-empower-your-ai-with-the-amazon-data-scraping-api/" target="_blank">Amazon Solutions</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-gray-500 text-sm">© 2025 Pangol Info Scrape API. All rights reserved.</div>
+<div class="text-gray-600 text-sm">Amazon Scraping API &amp; E-commerce Data Intelligence</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script>
+        // Table of Contents Active State
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const tocLink = document.querySelector(`.toc-link[href="#${id}"]`);
+
+                if (entry.intersectionRatio > 0) {
+                    document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
+                    if (tocLink) tocLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-100px 0px -66%' });
+
+        // Observe all headings
+        document.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+            observer.observe(heading);
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add copy buttons to all code blocks
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeBlocks = document.querySelectorAll('pre');
+
+            codeBlocks.forEach((pre, index) => {
+                // Wrap pre in a div for positioning
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-block-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                // Create copy button
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-code-btn';
+                copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                copyButton.setAttribute('data-code-index', index);
+
+                // Add click handler
+                copyButton.addEventListener('click', async function () {
+                    const code = pre.querySelector('code');
+                    const text = code.textContent;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+
+                        // Update button state
+                        copyButton.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
+                        copyButton.classList.add('copied');
+
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                            copyButton.classList.remove('copied');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        copyButton.innerHTML = '<i class="fas fa-times"></i><span>Failed</span>';
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                        }, 2000);
+                    }
+                });
+
+                wrapper.appendChild(copyButton);
+            });
+        });
+    </script>
+</body>
+</html>

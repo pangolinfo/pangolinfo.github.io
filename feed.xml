@@ -5,7 +5,7 @@
         <link>https://blog.pangolinfo.com/</link>
         <description>Expert insights on Amazon scraping API, e-commerce data extraction, and product intelligence</description>
         <language>en-us</language>
-        <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0800</lastBuildDate>
+        <lastBuildDate>Sun, 13 Dec 2026 00:00:00 +0800</lastBuildDate>
         <atom:link href="https://blog.pangolinfo.com/feed.xml" rel="self" type="application/rss+xml"/>
         <image>
             <url>https://blog.pangolinfo.com/assets/pangolinfo-icon.webp</url>
@@ -24,7 +24,29 @@
                 <!-- Article: What&#x27;s New in This Category? How to Track Amazon New Releases With amzNewReleases -->
                 <!-- Article: What&#x27;s Actually on the Shelf? How to Read a Full Amazon Category With amzProductOfCategory -->
                 <!-- Article: What&#x27;s Actually Inside One Amazon Listing? How to Read a Full Product Record With amzProductDetail -->
+                <!-- Article: Organic Rank Is Not Ad Rank: How to Read an Amazon Search Page With amzKeyword -->
         <item>
+            <title>Organic Rank Is Not Ad Rank: How to Read an Amazon Search Page With amzKeyword</title>
+            <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html</link>
+            <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html</guid>
+            <pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>The Amazon Keyword Search API (amzKeyword) returns one keyword&#x27;s search page — organic rank, sponsored spRank, badge, sales and delivery — at 1 credit per page, so you can see what shoppers actually see.</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+        <!-- Article: 自然排名不是广告排名：用 amzKeyword 读懂一页 Amazon 搜索结果 -->
+        <item>
+            <title>自然排名不是广告排名：用 amzKeyword 读懂一页 Amazon 搜索结果</title>
+            <link>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html</link>
+            <guid>https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html</guid>
+            <pubDate>Sun, 13 Dec 2026 00:00:00 +0800</pubDate>
+            <category>Amazon API</category>
+            <description>Amazon Keyword Search API（amzKeyword）按关键词返回一页搜索结果——自然排名、SP 广告排名、徽章、销量与配送——每页 1 积点，看见消费者真正看到的位置。</description>
+            <author>Pangol Info Scrape API Team</author>
+        </item>
+
+<item>
             <title>What&#x27;s Actually Inside One Amazon Listing? How to Read a Full Product Record With amzProductDetail</title>
             <link>https://blog.pangolinfo.com/articles/amazon-scraper-api-product-detail.html</link>
             <guid>https://blog.pangolinfo.com/articles/amazon-scraper-api-product-detail.html</guid>

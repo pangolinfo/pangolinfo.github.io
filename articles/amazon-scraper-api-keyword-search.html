@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- SEO Meta Tags -->
+<title>Organic Rank Is Not Ad Rank: How to Read an Amazon Search Page With amzKeyword</title>
+<meta content="The Amazon Keyword Search API (amzKeyword) returns one keyword's search page — organic rank, sponsored spRank, badge, sales and delivery — at 1 credit per page, so you can see what shoppers actually see." name="description"/>
+<meta content="Amazon Keyword Search API, amzKeyword, organic rank spRank, sponsored badge, nextPage pagination, platform pc mobile, bizContext.zipcode" name="keywords"/>
+<meta content="Pangol Info Scrape API" name="author"/>
+<meta content="index, follow" name="robots"/>
+<!-- Open Graph -->
+<meta content="article" property="og:type"/>
+<meta content="Organic Rank Is Not Ad Rank: How to Read an Amazon Search Page With amzKeyword" property="og:title"/>
+<meta content="The Amazon Keyword Search API (amzKeyword) returns one keyword's search page — organic rank, sponsored spRank, badge, sales and delivery — at 1 credit per page, so you can see what shoppers actually see." property="og:description"/>
+<meta content="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" property="og:url"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-keyword-search-en.webp" property="og:image"/>
+<!-- Twitter Card -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-keyword-search-en.webp" name="twitter:image"/>
+<meta content="Organic Rank Is Not Ad Rank: How to Read an Amazon Search Page With amzKeyword" name="twitter:title"/>
+<meta content="The Amazon Keyword Search API (amzKeyword) returns one keyword's search page — organic rank, sponsored spRank, badge, sales and delivery — at 1 credit per page, so you can see what shoppers actually see." name="twitter:description"/>
+<!-- Canonical URL -->
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" rel="canonical"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" hreflang="en" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html" hreflang="x-default" rel="alternate"/>
+<!-- Schema.org Article Markup -->
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Organic Rank Is Not Ad Rank: How to Read an Amazon Search Page With amzKeyword",
+  "description": "The Amazon Keyword Search API (amzKeyword) returns one keyword's search page — organic rank, sponsored spRank, badge, sales and delivery — at 1 credit per page, so you can see what shoppers actually see.",
+  "author": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Pangol Info Scrape API",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://blog.pangolinfo.com/assets/pangolinfo-icon.webp"
+    }
+  },
+  "image": [
+    "https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-keyword-search-en.webp"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://blog.pangolinfo.com/articles/amazon-scraper-api-keyword-search.html"
+  },
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13"
+}
+    </script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pangolin: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                            950: '#082f49'
+                        },
+                        accent: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #030712;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .liquid-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            border-radius: 50%;
+            animation: blob 10s infinite alternate;
+        }
+
+        @keyframes blob {
+
+            0%,
+            100% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Article Styles */
+        article {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        article h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 48px;
+            margin-bottom: 24px;
+            color: #38bdf8;
+            scroll-margin-top: 100px;
+        }
+
+        article h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 36px;
+            margin-bottom: 18px;
+            color: #a855f7;
+            scroll-margin-top: 100px;
+        }
+
+        article p {
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        article ul,
+        article ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        article li {
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        article code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #ffa726;
+        }
+
+        article pre {
+            background: #1e293b !important;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            scrollbar-color: #475569 #1e293b;
+            scrollbar-width: thin;
+        }
+
+        article pre::-webkit-scrollbar { height: 10px; }
+        article pre::-webkit-scrollbar-track { background: #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb { background: #475569; border: 2px solid #1e293b; border-radius: 9999px; }
+        article pre::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        article pre::-webkit-scrollbar-corner { background: #1e293b; }
+
+        article pre code {
+            background: none;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .warning-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .success-box {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        /* Table of Contents Styles */
+        .toc-link {
+            display: block;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .toc-link:hover {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .toc-link.active {
+            color: #38bdf8;
+            border-left-color: #38bdf8;
+            background: rgba(56, 189, 248, 0.1);
+            font-weight: 600;
+        }
+
+        .toc-link-sub {
+            padding-left: 24px;
+            font-size: 13px;
+        }
+
+        /* Sticky Sidebar */
+        .sidebar-sticky {
+            position: sticky;
+            top: 100px;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-sticky::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 2px;
+        }
+
+        /* Product Card Styles */
+        .product-card {
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Code Copy Button */
+        .code-block-wrapper {
+            position: relative;
+        }
+
+        .copy-code-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: #38bdf8;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .code-block-wrapper:hover .copy-code-btn {
+            opacity: 1;
+        }
+
+        .copy-code-btn:hover {
+            background: rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .copy-code-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+            color: #10b981;
+        }
+
+        .copy-code-btn i {
+            font-size: 14px;
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: inline-block;
+        }
+
+        .language-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .language-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .topic-cluster-nav h2 { margin: 0 0 0.75rem; font-size: 1.5rem; line-height: 1.3; color: #38bdf8; }
+        .topic-cluster-nav p { margin-bottom: 0.5rem; }
+        .topic-cluster-nav li { margin-bottom: 0; }
+        .topic-cluster-nav a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+</style>
+<link rel="icon" href="/assets/pangolinfo-icon-32.webp" type="image/webp" sizes="32x32">
+<link rel="icon" href="/Pangolin.ico" type="image/x-icon">
+</head>
+<body class="antialiased selection:bg-accent-cyan selection:text-white">
+<div class="liquid-wrapper">
+<div class="blob bg-accent-purple w-96 h-96 top-0 left-0 -translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-cyan w-96 h-96 top-0 right-0 translate-x-1/2 -translate-y-1/2 mix-blend-multiply">
+</div>
+<div class="blob bg-accent-pink w-96 h-96 bottom-0 left-20 translate-y-1/2 mix-blend-multiply"></div>
+<div class="blob bg-pangolin-500 w-80 h-80 bottom-20 right-20 mix-blend-multiply"></div>
+</div>
+<!-- Navigation -->
+<!-- Navigation -->
+<nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+<div class="glass-card rounded-full mt-4 mx-auto w-full min-w-0 max-w-[min(72rem,100vw)] px-6 py-3 flex justify-between items-center">
+<a class="flex items-center gap-3 min-w-0 md:shrink-0" href="/index.html">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full min-w-0" width="182" height="36" decoding="async" />
+</a>
+<div class="hidden md:flex gap-8 text-sm font-medium text-gray-300">
+<a class="nav-link hover:text-white transition" href="/index.html#home">Home</a>
+<a class="nav-link hover:text-white transition" href="/index.html#solutions">Solutions</a>
+<a class="nav-link hover:text-white transition" href="/index.html#use-cases">Use Cases</a>
+<a class="nav-link hover:text-white transition" href="/blog.html">Blog</a>
+<a class="nav-link hover:text-white transition" href="https://docs.pangolinfo.com/en-index">Docs</a>
+<a class="nav-link hover:text-white transition" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<!-- Language Switcher -->
+<div class="language-switcher">
+<a class="language-btn" href="https://blog.pangolinfo.com/zh/articles/amazon-scraper-api-keyword-search.html">
+<span>🇨🇳</span>
+<span>中文</span>
+</a>
+</div>
+<!-- Get API Key Button -->
+<a class="bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-sm px-5 py-2 rounded-full text-sm font-semibold transition hover:shadow-lg hover:shadow-accent-cyan/20" href="https://tool.pangolinfo.com/">
+                    Get API Key
+                </a>
+</div>
+</div>
+</nav>
+<!-- Article Header -->
+<section class="relative pt-40 pb-12 px-6"><div class="max-w-7xl mx-auto text-center">
+<div class="inline-block mb-4 px-4 py-1.5 rounded-full glass-card text-xs font-medium text-accent-cyan tracking-wider uppercase">Amazon API · Integration Guide</div>
+<h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">Organic Rank Is Not Ad Rank: How to Read an Amazon Search Page With amzKeyword</h1>
+<p class="text-xl text-gray-400 mb-8 max-w-3xl mx-auto">The Amazon Keyword Search API (amzKeyword) returns one keyword&#x27;s search page — organic rank, sponsored spRank, badge, sales and delivery — at 1 credit per page, so you can see what shoppers actually see.</p>
+<div class="flex items-center justify-center gap-6 text-sm text-gray-400"><time datetime="2026-12-13">December 13, 2026</time><span><i class="far fa-clock mr-2"></i>9 min read</span><span><i class="far fa-user mr-2"></i>Pangol Info Team</span></div>
+</div></section>
+<!-- Article Content with Sidebar -->
+<section class="relative px-6 pb-20"><div class="max-w-7xl mx-auto"><div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="lg:col-span-2"><article class="glass-card rounded-3xl p-8 md:p-12">
+<figure class="mb-8"><img alt="Diagram showing three search-page fields: rank organic position, spRank sponsored position, and badge and delivery context." class="w-full rounded-2xl border border-white/10" loading="eager" src="https://blog.pangolinfo.com/assets/article-covers/amazon-scraper-api-keyword-search-en.webp" width="2100" height="900" fetchpriority="high" decoding="async" srcset="/assets/article-covers/amazon-scraper-api-keyword-search-en-1024.webp 1024w, /assets/article-covers/amazon-scraper-api-keyword-search-en.webp 2100w" sizes="(max-width: 640px) calc(100vw - 112px), (max-width: 1024px) calc(100vw - 96px), 928px"/><figcaption class="text-sm text-gray-400 mt-3 text-center">One search page — keep organic rank and sponsored rank separate.</figcaption></figure>
+<p class="text-xl text-gray-300 font-medium mb-8">Open one Amazon search page and you are looking at two different competitions stacked on top of each other. Some listings earned their place. Others paid for it, and the label that tells them apart is small, easy to miss, and exactly the field your spreadsheet drops when you copy titles and prices. If you are deciding which keywords to bid on, which competitor is actually winning a query, or whether your own product is visible where shoppers look, you need both rankings kept separate. The Amazon Keyword Search API exists for that. With one parser, <code>amzKeyword</code>, you can collect one keyword&#x27;s search results as shoppers see them — organic rank, sponsored ad rank, badge, sales signal and delivery context together, in one structured page.</p>
+<h2 id="section-1">A search page is two rankings, not one</h2><p>The <a href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a> overview groups its parsers by the object each one returns. Keyword search returns one query&#x27;s page. Product detail returns one ASIN&#x27;s record, which the <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-product-detail.html" rel="noopener" target="_blank">product-detail guide</a> reads listing by listing. Category products returns one node&#x27;s shelf, which the <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-category-products.html" rel="noopener" target="_blank">category-products guide</a> walks pagination to assemble. Best Sellers returns one category&#x27;s leaders. The <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-parser-choice.html" rel="noopener" target="_blank">parser-choice guide</a> makes the split concrete: a keyword page cannot tell you a listing&#x27;s variations or coupon, and a product record cannot tell you who holds the first sponsored slot for your keyword today.</p><p>That separation is the whole point of this parser. Your ASIN can sit at organic rank 4 and have no sponsored presence at all, while a competitor with no organic position holds SP rank 1 above it. If your tool merges those into a single &quot;position,&quot; you will report a win that shoppers never saw, or miss an ad auction you are quietly losing. This guide covers the mechanics of reading the page correctly. For the workflow that turns a keyword page into a sourced shortlist, pair it with the <a href="https://blog.pangolinfo.com/articles/amazon-keyword-search-asin-shortlist.html" rel="noopener" target="_blank">keyword-to-ASIN shortlist workflow</a>, which starts where this one ends.</p><h2 id="section-2">What amzKeyword actually requests</h2><p>The <a href="https://docs.pangolinfo.com/en-api-reference/amazonApi/keyword-search" rel="noopener" target="_blank">official Amazon Keyword Search documentation</a> documents one endpoint: <code>POST https://scrapeapi.pangolinfo.com/api/v1/scrape</code>, called with a Bearer token, with <code>parserName</code> fixed to <code>amzKeyword</code>. You identify the page in one of two ways. Pass <code>site</code> together with <code>content</code> as the keyword, or pass a full search <code>url</code> such as <code>https://www.amazon.com/s?k=coffee</code> and omit <code>site</code> and <code>content</code>. The <code>url</code> form is the safer default for production work: it preserves the exact query you captured, including any filters already present in the link, instead of rebuilding a search from parts.</p><p>The marketplace list is the same 13 documented values — <code>amz_us</code>, <code>amz_de</code>, <code>amz_uk</code>, <code>amz_jp</code>, <code>amz_fr</code>, <code>amz_it</code>, <code>amz_es</code>, <code>amz_ca</code>, <code>amz_au</code>, <code>amz_mx</code>, <code>amz_sa</code>, <code>amz_ae</code>, <code>amz_br</code>. A keyword meant for the US marketplace is not the same query on the German one, even if the words match. Choose the site your shoppers actually buy on, and keep that choice attached to every snapshot, as the <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-marketplace-zipcode.html" rel="noopener" target="_blank">marketplace and ZIP guide</a> details.</p><p>One format decision is already made for you here, and it simplifies budgeting. For <code>amzKeyword</code>, <code>format</code> is fixed to <code>json</code> at 1 credit per request. There is no Raw HTML or Markdown variant of this parser to price-shop; you are buying the parsed page, with <code>rank</code> and <code>spRank</code> as numbers you can sort, not markup you have to re-parse. A minimal synchronous request looks like this:</p><pre><code class="language-javascript">{
+  &quot;url&quot;: &quot;https://www.amazon.com/s?k=coffee&quot;,
+  &quot;parserName&quot;: &quot;amzKeyword&quot;,
+  &quot;platform&quot;: &quot;mobile&quot;,
+  &quot;format&quot;: &quot;json&quot;
+}</code></pre><h2 id="section-3">rank, spRank and sponsored: read the right number</h2><p>The parsed record for each result lives at <code>data.json[].data.results[]</code> and carries 12 documented fields: <code>asin</code>, <code>title</code>, <code>price</code>, <code>star</code>, <code>rating</code>, <code>image</code>, <code>sales</code>, <code>rank</code>, <code>sponsored</code>, <code>spRank</code>, <code>badge</code> and <code>delivery</code>. Three of them decide whether you are reading the page correctly.</p><p><code>rank</code> is the organic rank. <code>spRank</code> is the SP ad rank, and <code>sponsored</code> is the sponsored indicator that tells you which of the two you are looking at for a given row. Never average them, never take the smaller one as &quot;the position,&quot; and never report <code>spRank</code> as visibility you earned. A competitor can hold SP rank 1 on page one while sitting outside the organic results entirely; your own ASIN can do the reverse. Track them as two separate series against the same keyword, marketplace and ZIP, and the movement in each one becomes a decision: bid, defend, or fix the listing.</p><p>The landing page is unusually direct about why this matters — its headline section is literally &quot;If the ad position is missing, the search result is incomplete,&quot; and Pangolinfo publishes a monitored SP placement capture rate of 90%+ for these results. Read that as a quality claim to test with your own keywords, not as a guarantee for any single query: actual visibility still varies with keyword, marketplace, location and what Amazon serves live. The right habit is to save the <code>sponsored</code> flag and both ranks together, every time, so a later audit never has to guess which kind of position a row held.</p><h2 id="section-4">The rest of the record: badge, sales and delivery</h2><p>Once the two rankings are separated, the remaining fields turn a screenshot into evidence. <code>badge</code> records the badge Amazon displays on the result. <code>sales</code> carries the product&#x27;s sales volume signal as shown on the page. <code>delivery</code> is an object with the delivery time for that result in the captured context. Alongside them, <code>asin</code>, <code>title</code>, <code>price</code>, <code>star</code>, <code>rating</code> and <code>image</code> give you the listing identity and its headline commercial signals without a second request.</p><p>Use them in that order. First, who holds organic and sponsored positions. Second, what badge and sales signal each holder shows. Third, what delivery promise each result carries for the ZIP you captured. A sponsored slot with a fast delivery window and a strong sales signal is a different competitive fact than a sponsored slot with neither, and the <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-delivery-time.html" rel="noopener" target="_blank">delivery-time guide</a> covers reading that delivery object in depth when delivery itself is your decision. What this parser does not give you is equally important: it does not return the full product record behind an ASIN. When a keyword result becomes a candidate you intend to act on, hand the ASIN to <code>amzProductDetail</code> and read the listing itself.</p><h2 id="section-5">PC, mobile and ZIP: which version of the page you captured</h2><p>A search page is not one page. Amazon serves a PC view and a mobile view, and <code>platform</code> is the top-level field that says which one you asked the crawler for. Omit it and you get the default PC view. Set <code>platform: &quot;pc&quot;</code> or <code>&quot;mobile&quot;</code> to send an explicit device choice. The mobile option is Amazon US only, and the service overrides <code>bizContext.zipcode</code> with <code>10041</code> for mobile requests — so a mobile capture is a US, 10041-anchored snapshot by construction, whatever ZIP you supplied.</p><p>For PC searches, <code>bizContext.zipcode</code> works the way you would expect: supply a supported ZIP for the marketplace, or omit it and the service picks one from that marketplace&#x27;s pool. Either way, the response returns the effective ZIP in <code>data.zipcode</code>, so record it with every snapshot. A rank observed at <code>10041</code> and a rank observed at <code>90001</code> are two different observations, and merging them because the keyword matches is how a monitoring dashboard manufactures movement that never happened. If delivery promises or prices differ between your snapshots, check the effective ZIP before you blame the market — the <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-empty-results.html" rel="noopener" target="_blank">empty-results guide</a> is the checklist for telling a context change from a failed request.</p><h2 id="section-6">Pagination, delivery mode and the credit rate</h2><p>Keyword pages paginate through the response, not through a page-number argument. In a synchronous response, look for a non-empty link at <code>data.json[].data.nextPage</code>. If it is relative, resolve it against the current Amazon page URL in <code>data.url</code>; if it is absolute, use it as returned, preserving its query parameters. Send that resolved URL as <code>url</code> in a new request with the same <code>parserName</code> and <code>format: &quot;json&quot;</code>, and stop when a response returns no next-page link. The <code>url</code> selects the page — there is no separate page field to keep in sync.</p><p>For batch work, the same endpoint goes asynchronous when you add <code>bizContext.callbackUrl</code>, a publicly reachable callback URL. The submission returns a <code>taskId</code>; when the fetch completes, the parsed result is POSTed to your callback directly — not wrapped in the synchronous <code>data.json</code> array — with <code>taskId</code> and <code>pointCost</code> as top-level fields. Process callbacks idempotently by <code>taskId</code>, return HTTP 2xx once the result is safely stored, and expect retries on failed deliveries. Async requires <code>format: &quot;json&quot;</code>, reserves points at submission and settles at completion; a fetch that returns no content releases its reservation, while a callback delivery failure after parsing does not refund a completed fetch. The <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-sync-vs-async.html" rel="noopener" target="_blank">sync-versus-async guide</a> covers choosing between the two modes, and the <a href="https://blog.pangolinfo.com/articles/amazon-scraper-api-credit-planning.html" rel="noopener" target="_blank">credit-planning guide</a> covers sizing a keyword set against your plan before you run it at scale.</p><p>The budget arithmetic is deliberately simple: 1 credit per successful page fetch, with 60 free credits every month and no card required to start, as documented on the <a href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API page</a> and the <a href="https://www.pangolinfo.com/pricing/" rel="noopener" target="_blank">pricing page</a>. One keyword, one page, one credit — so a 50-keyword daily check costs 50 credits a day before pagination, and every extra page is one more credit. Decide your page depth per keyword before the run, not after the invoice.</p><h2 id="section-7">Test it the way a keyword decision would use it</h2><p>Do not validate this parser with a keyword nobody buys. Pick three questions you actually act on: a keyword you bid on, a keyword a competitor owns, and a keyword you are considering entering. For each, capture page one on PC with a fixed ZIP, note the effective <code>data.zipcode</code> in the response, and write down — separately — the organic holder, the SP holder, and the badge and delivery context on each. Then capture the same keyword on mobile and confirm that you understand which differences are device view and which are market movement.</p><p>Then test the two failure habits that corrupt keyword data. First, follow <code>nextPage</code> for exactly one extra page and confirm your pipeline stops cleanly when the link disappears. Second, run one keyword asynchronously with a callback URL you control, and confirm your receiver stores by <code>taskId</code> and survives a duplicate delivery. If both habits hold, you have a keyword feed you can defend in a meeting: every row knows its keyword, marketplace, platform, effective ZIP, organic rank, sponsored rank, badge, sales signal and delivery promise. That is the difference between a screenshot of a search page and evidence about a market — and it is the input your bidding, listing and product-research decisions were actually asking for.</p>
+</article>
+<div class="glass-card rounded-3xl p-8 mt-8"><h2 class="text-2xl font-bold mb-3 text-white">Explore the Amazon Scraper API</h2><p class="text-gray-300 mb-4">Review the current product details and official request documentation.</p><a class="text-accent-cyan hover:underline" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank">Amazon Scraper API</a></div>
+</div>
+<aside class="lg:col-span-1"><div class="sidebar-sticky space-y-6"><div class="glass-card rounded-2xl p-6"><h2 class="text-lg font-bold mb-4 text-white">In this article</h2><nav aria-label="Table of contents" class="space-y-1"><a class="toc-link" href="#section-1">A search page is two rankings, not one</a><a class="toc-link" href="#section-2">What amzKeyword actually requests</a><a class="toc-link" href="#section-3">rank, spRank and sponsored: read the right number</a><a class="toc-link" href="#section-4">The rest of the record: badge, sales and delivery</a><a class="toc-link" href="#section-5">PC, mobile and ZIP: which version of the page you captured</a><a class="toc-link" href="#section-6">Pagination, delivery mode and the credit rate</a><a class="toc-link" href="#section-7">Test it the way a keyword decision would use it</a></nav></div>
+<a class="glass-card rounded-2xl p-6 block product-card group" href="https://www.pangolinfo.com/amazon-scraper-api/" rel="noopener" target="_blank"><div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-cyan to-accent-purple flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-code text-white text-2xl"></i></div><h3 class="text-lg font-bold mb-2 text-white group-hover:text-accent-cyan transition-colors">Amazon Scraper API</h3><p class="text-gray-400 text-sm">Review the current product details and official request documentation.</p></a></div></aside>
+</div></div></section>
+<!-- Footer -->
+<footer class="border-t border-white/10 bg-black/20 backdrop-blur-lg pt-16 pb-10 px-6 relative z-10">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<img src="/assets/pangolinfo-wordmark-white.webp" alt="Pangolin Amazon Scraping API Logo" class="h-auto max-w-full" width="203" height="40" loading="lazy" decoding="async" />
+</img></div>
+<div class="text-gray-300 mb-4">Professional Amazon scraping API and e-commerce data extraction
+                    solutions for businesses worldwide.</div>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Products</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amazon-scraper-api/" target="_blank">Amazon Scraping API</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/amz-data-tracker/" target="_blank">AMZ Data
+                            Tracker</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pricing/" target="_blank">Pricing</a>
+</li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Resources</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-index">API Documentation</a>
+</li>
+<li><a class="hover:text-white" href="https://docs.pangolinfo.com/en-api-reference/authApi/auth?playground=open">API Playground</a></li>
+<li><a class="hover:text-white" href="../index.html#articles">Blog Articles</a></li>
+</ul>
+</div>
+<div>
+<div class="font-semibold text-white mb-3">Company</div>
+<ul class="space-y-2 text-gray-400 text-sm">
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/" target="_blank">Official Website</a></li>
+<li><a class="hover:text-white" href="https://tool.pangolinfo.com/">Console</a></li>
+<li><a class="hover:text-white" href="https://www.pangolinfo.com/pangolin-scrapeapi-empower-your-ai-with-the-amazon-data-scraping-api/" target="_blank">Amazon Solutions</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto mt-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="text-gray-500 text-sm">© 2025 Pangol Info Scrape API. All rights reserved.</div>
+<div class="text-gray-600 text-sm">Amazon Scraping API &amp; E-commerce Data Intelligence</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script>
+        // Table of Contents Active State
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const id = entry.target.getAttribute('id');
+                const tocLink = document.querySelector(`.toc-link[href="#${id}"]`);
+
+                if (entry.intersectionRatio > 0) {
+                    document.querySelectorAll('.toc-link').forEach(link => link.classList.remove('active'));
+                    if (tocLink) tocLink.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-100px 0px -66%' });
+
+        // Observe all headings
+        document.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+            observer.observe(heading);
+        });
+
+        // Smooth scroll for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add copy buttons to all code blocks
+        document.addEventListener('DOMContentLoaded', function () {
+            const codeBlocks = document.querySelectorAll('pre');
+
+            codeBlocks.forEach((pre, index) => {
+                // Wrap pre in a div for positioning
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-block-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                // Create copy button
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-code-btn';
+                copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                copyButton.setAttribute('data-code-index', index);
+
+                // Add click handler
+                copyButton.addEventListener('click', async function () {
+                    const code = pre.querySelector('code');
+                    const text = code.textContent;
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+
+                        // Update button state
+                        copyButton.innerHTML = '<i class="fas fa-check"></i><span>Copied!</span>';
+                        copyButton.classList.add('copied');
+
+                        // Reset after 2 seconds
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                            copyButton.classList.remove('copied');
+                        }, 2000);
+                    } catch (err) {
+                        console.error('Failed to copy:', err);
+                        copyButton.innerHTML = '<i class="fas fa-times"></i><span>Failed</span>';
+                        setTimeout(() => {
+                            copyButton.innerHTML = '<i class="fas fa-copy"></i><span>Copy</span>';
+                        }, 2000);
+                    }
+                });
+
+                wrapper.appendChild(copyButton);
+            });
+        });
+    </script>
+</body>
+</html>
